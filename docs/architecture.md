@@ -18,7 +18,10 @@ public/            headers, redirects and _routes.json for Cloudflare Pages
 
 - `/images/badges/*`, `/badges/*`, `/images/featured/*`, `/featured/*`: static files. GitHub's image proxy keeps its own copy.
 - `/api/badges/generate`: the function. `_routes.json` names this path and no other, so nothing else counts against the daily quota of the free plan (100,000 requests). Past it, custom badges fail until midnight UTC and the rest of the site is unaffected.
-- `/icons/*.json`: one small file per icon, read by the function through its own assets and by the generator page.
+- `/icons/*.json`: one small file per icon, read by the function through its own assets and by the generator page. Icons that Simple Icons has removed stay in `src/data/retired-icons.json`: a README may ask for them, the generator no longer offers them.
+- `/company/*`, `/legal/*`, the favicons and the `.png` badges of the original: redirects, in `public/_redirects`.
+
+`pnpm addresses <host>` asks a running site for every address READMEs are known to use.
 
 ## Security
 

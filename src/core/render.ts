@@ -73,11 +73,24 @@ function drawText(panel: Panel, glyphs: Glyphs): Drawing {
   };
 }
 
+/** Turns the words around their middle and gives them their shadow, as the original did. */
+function styled(panel: Panel, words: string, middle: number, id: string): string {
+  const { rotation, shadow } = panel;
+  if (!rotation && !shadow) return words;
+  const turn = rotation
+    ? ` transform="rotate(${String(rotation)} ${String(round(middle))} ${String(HEIGHT / 2)})"`
+    : "";
+  const filter = shadow
+    ? `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="${String(shadow.x)}" dy="${String(shadow.y)}" stdDeviation="${String(shadow.blur)}" flood-color="${shadow.color}"/></filter>`
+    : "";
+  return `${filter}<g${turn}${shadow ? ` filter="url(#${id})"` : ""}>${words}</g>`;
+}
+
 export function renderBadge(spec: Spec, glyphs: Glyphs, icons: Icons = {}): string {
   let x = 0;
   let backgrounds = "";
   let content = "";
-  for (const panel of spec.panels) {
+  for (const [index, panel] of spec.panels.entries()) {
     const text = drawText(panel, glyphs);
     const outline = panel.icon && Object.hasOwn(icons, panel.icon.slug) ? icons[panel.icon.slug] : undefined;
     const gap = panel.label ? ICON_GAP : 0;
@@ -90,7 +103,8 @@ export function renderBadge(spec: Spec, glyphs: Glyphs, icons: Icons = {}): stri
       const iconX = isLeft ? x + PADDING : x + PADDING + text.width + gap;
       content += `<path fill="${panel.icon.color}" transform="translate(${String(round(iconX))} ${String(round((HEIGHT - panel.icon.size) / 2))}) scale(${(panel.icon.size / 24).toFixed(4)})" d="${outline}"/>`;
     }
-    content += text.at(x + PADDING + (isLeft ? iconSpace : 0));
+    const start = x + PADDING + (isLeft ? iconSpace : 0);
+    content += styled(panel, text.at(start), start + text.width / 2, `s${String(index)}`);
     x += width;
   }
   const width = round(x);

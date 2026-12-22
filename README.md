@@ -34,12 +34,12 @@ Replace the forthebadge.com badges in this repository, following https://badges.
 
 The [tool on the site](https://badges.thibaut-lefrancois.com) does it from a pasted README or the name of a public repository. It can also give you the SVG files to keep in your own repository, or the closest Shields.io badges, if you would rather not depend on another host.
 
-| Old address                                       | Here                                                                        |
-| ------------------------------------------------- | --------------------------------------------------------------------------- |
-| `/images/badges/<name>.svg`, `/badges/<name>.svg` | the same                                                                    |
-| `/images/badges/<name>.png` (already broken)      | repaired to `.svg` by the tool                                              |
-| `/images/featured/<name>.svg` (already broken)    | works again                                                                 |
-| `/api/badges/generate?…` (custom badges)          | the same parameters, except shadows, rotation, decoration and font variants |
+| Old address                                       | Here                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------- |
+| `/images/badges/<name>.svg`, `/badges/<name>.svg` | the same                                                                  |
+| `/images/badges/<name>.png` (already broken)      | answers with the `.svg`, and the tool repairs the address                 |
+| `/images/featured/<name>.svg` (already broken)    | works again                                                               |
+| `/api/badges/generate?…` (custom badges)          | the same parameters, except text decoration, font style and font variants |
 
 ## Limits
 

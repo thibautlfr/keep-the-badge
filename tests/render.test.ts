@@ -42,6 +42,11 @@ describe("renderBadge", () => {
       "Icon",
       "IconColor",
       "IconPosition",
+      "TextRotation",
+      "TextShadowColor",
+      "TextShadowOffsetX",
+      "TextShadowOffsetY",
+      "TextShadowBlur",
     ];
     for (const extra of ["", "漢"]) {
       const query = new URLSearchParams({ scale: attack, borderRadius: attack });
@@ -56,6 +61,29 @@ describe("renderBadge", () => {
   it("clamps sizes", () => {
     const svg = draw("primaryLabel=a&secondaryLabel=b&scale=99999&primaryFontSize=1e9&primaryLetterSpacing=1e9");
     expect(Number(/height="(\d+)"/.exec(svg)?.[1])).toBe(140);
+  });
+
+  it("turns the words and gives them a shadow, within bounds", () => {
+    const words = "primaryLabel=a&secondaryLabel=b";
+    const svg = draw(
+      `${words}&primaryTextRotation=-6&secondaryTextShadowColor=%23000&secondaryTextShadowBlur=1e9&secondaryTextShadowOffsetX=2`,
+    );
+    expect(svg).toMatch(/<g transform="rotate\(-6 [\d.]+ 17\.5\)">/);
+    expect(svg).toContain('<feDropShadow dx="2" dy="0" stdDeviation="10" flood-color="#000"/>');
+    expect(svg).toContain('filter="url(#s1)"');
+    // The original drew nothing for a shadow without a colour, or without an offset and a blur.
+    expect(draw(`${words}&primaryTextShadowBlur=2&secondaryTextShadowColor=%23000`)).toBe(draw(words));
+    const attack = encodeURIComponent('#000"/><script>');
+    expect(draw(`${words}&primaryTextShadowColor=${attack}&primaryTextShadowBlur=2`)).toBe(draw(words));
+  });
+
+  it("gives the third panel the letters the original gave it", () => {
+    const spec = parseSpec(new URLSearchParams("panels=3&primaryLabel=a&secondaryLabel=b&tertiaryLabel=c"));
+    expect(typeof spec === "string" ? spec : spec.panels.map(({ face }) => face)).toEqual([
+      "roboto-500",
+      "montserrat-800",
+      "roboto-500",
+    ]);
   });
 
   it("draws words close to the size of the original static badges", async () => {
@@ -117,7 +145,7 @@ describe("the function", () => {
 
   it("refuses what it cannot draw", async () => {
     expect((await request("primaryLabel=a")).status).toBe(400);
-    expect((await request(`primaryLabel=${"a".repeat(81)}&secondaryLabel=b`)).status).toBe(400);
+    expect((await request(`primaryLabel=${"a".repeat(201)}&secondaryLabel=b`)).status).toBe(400);
     expect((await request(`primaryLabel=a&secondaryLabel=b&x=${"a".repeat(5000)}`)).status).toBe(400);
   });
 });

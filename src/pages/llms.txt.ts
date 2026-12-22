@@ -26,7 +26,7 @@ Exceptions:
 
 - \`/images/badges/<name>.png\`: PNG files no longer exist. Use \`.svg\`.
 - \`/images/featured/<name>.svg\`: was broken on forthebadge.com, works here.
-- \`/api/badges/generate?...\`: custom badges. Same parameters. Shadows, rotation, decoration and font variants are ignored.
+- \`/api/badges/generate?...\`: custom badges. Same parameters. Text decoration, font style and font variants are ignored.
 - A name missing from ${HOST}/badges.json: that badge never existed or was already broken. Leave it and tell the user.
 - A link to the home page, https://forthebadge.com, usually wrapped around a badge: point it to ${HOST}/.
 - Addresses on img.shields.io with \`style=for-the-badge\` belong to Shields.io. They keep working: do not touch them.
@@ -53,7 +53,7 @@ Names: ${listed.join(", ")}
 
 \`GET ${HOST}/api/badges/generate\` returns an SVG. Values are URL encoded.
 
-- \`primaryLabel\`, \`secondaryLabel\`: the words of the two panels, both required unless \`panels=1\`, 80 characters at most
+- \`primaryLabel\`, \`secondaryLabel\`: the words of the two panels, both required unless \`panels=1\`, 200 characters at most
 - \`panels=1\` with \`primaryLabel\` alone: a single panel. \`panels=3\` with \`tertiaryLabel\`: a third one
 - For each panel, prefixed with \`primary\`, \`secondary\` or \`tertiary\`: \`BGColor\`, \`TextColor\` (hex), \`Icon\` (a Simple Icons slug, listed in ${HOST}/icons.json), \`IconColor\`, \`IconPosition\` (left or right), \`FontSize\`, \`LetterSpacing\`, \`TextTransform\` (uppercase, lowercase, capitalize, none)
 - For the badge: \`scale\` (0.25 to 4), \`borderRadius\` (0 to 17)

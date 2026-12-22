@@ -22,6 +22,7 @@
     "lint": "eslint .",
     "check": "astro check",
     "test": "vitest run",
+    "addresses": "node scripts/check-addresses.ts",
     "badges:check": "node scripts/check-badges.ts",
     "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm badges:check && pnpm test"
   },
