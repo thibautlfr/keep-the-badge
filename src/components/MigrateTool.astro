@@ -4,62 +4,88 @@ import { example } from "../data/example.ts";
 
 <form class="tool" id="tool">
   <div class="from">
+    <h3>First, your README</h3>
     <label class="label" for="repository">
-      A public repository on GitHub
+      Paste the link to your GitHub project
     </label>
     <div class="load">
       <input
         class="field"
         id="repository"
         type="text"
-        placeholder="owner/name"
+        inputmode="url"
+        placeholder="https://github.com/you/your-project"
         autocomplete="off"
         autocapitalize="none"
         spellcheck="false"
+        aria-describedby="load-status"
       />
       <button class="button" type="submit">
-        Load
+        Get it
       </button>
     </div>
-    <p id="load-status" class="status" role="status"></p>
-    <label class="label" for="source">
-      Or your README, pasted here
-    </label>
-    <textarea class="field" id="source" rows="13" spellcheck="false" wrap="off">{example}</textarea>
+    <p id="load-status" class="status" role="status">
+      Public projects only. Nothing is changed on GitHub.
+    </p>
+    <div class="or">
+      <label class="label" for="source">
+        Or paste the text of your README
+      </label>
+      <button class="link" type="button" id="try">
+        Try with an example
+      </button>
+    </div>
+    <textarea class="field" id="source" rows="12" spellcheck="false" wrap="off"></textarea>
+    <template id="example">{example}</template>
   </div>
 
   <div class="to">
     <fieldset>
-      <legend class="label">Replace the badges with</legend>
+      <legend>Then, what to replace the badges with</legend>
       <label class="choice">
-        <input type="radio" name="mode" value="hosted" checked /> The same ones, from here
+        <input type="radio" name="mode" value="hosted" checked />
+        <span>
+          <b>The same badges, from this site</b> The simplest. Only the address changes.
+        </span>
       </label>
       <label class="choice">
-        <input type="radio" name="mode" value="copied" /> Files in my repository
+        <input type="radio" name="mode" value="copied" />
+        <span>
+          <b>The same badges, saved in your project</b> You add the image files, and no site can break them again.
+        </span>
       </label>
       <label class="choice">
-        <input type="radio" name="mode" value="shields" /> Shields.io lookalikes
+        <input type="radio" name="mode" value="shields" />
+        <span>
+          <b>Shields.io badges</b> A similar look, from a well-known service.
+        </span>
       </label>
     </fieldset>
+    <h3>Last, put it back</h3>
     <p id="summary" class="summary" role="status"></p>
-    <pre id="result" class="result" tabindex="0" aria-label="The fixed README"></pre>
-    <div class="actions">
-      <button class="button" type="button" id="copy-result">
-        Copy the result
-      </button>
-      <button class="button second" type="button" id="download" hidden>
-        Download the badges
-      </button>
-      <a class="button second" id="edit" hidden>
-        Edit on GitHub
-      </a>
+    <div class="found" id="found" aria-hidden="true"></div>
+    <div id="ready" hidden>
+      <ol id="steps" class="steps"></ol>
+      <div class="actions">
+        <button class="button" type="button" id="copy-result">
+          Copy the fixed README
+        </button>
+        <button class="button second" type="button" id="download" hidden>
+          Download the badges
+        </button>
+        <a class="button second" id="edit" target="_blank" rel="noopener" hidden>
+          Open it on GitHub
+        </a>
+      </div>
+      <details>
+        <summary>See the fixed README</summary>
+        <pre id="result" class="result" tabindex="0" aria-label="The fixed README"></pre>
+      </details>
     </div>
-    <p id="next" class="next"></p>
   </div>
 </form>
-<div class="found" id="found" aria-hidden="true"></div>
 <noscript>
-  <p class="wrap">This tool needs JavaScript. The one-line command below does the same job.</p>
+  <p class="wrap">This tool needs JavaScript. The two other ways below do the same job.</p>
 </noscript>
 
 <script>
@@ -125,30 +151,99 @@ import { example } from "../data/example.ts";
     line-height: 1.6;
   }
 
-  .choice {
+  h3,
+  legend {
+    margin-bottom: 1rem;
+    padding: 0;
+    font: 800 1.25rem/1.25 var(--heavy);
+  }
+
+  .to h3 {
+    margin-block: 1.75rem 0.5rem;
+  }
+
+  .or {
     display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 2.25rem;
-    width: fit-content;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .link {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
     cursor: pointer;
   }
 
-  .choice input {
-    width: 1.1rem;
-    height: 1.1rem;
-    margin: 0;
-    accent-color: var(--built);
+  .choice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0.75rem;
+    padding-block: 0.55rem;
+    cursor: pointer;
   }
 
-  .summary {
-    margin-block: 1.1rem 0.5rem;
+  .choice b {
+    display: block;
     font-weight: 600;
   }
 
+  .choice span {
+    color: #b9bfc4;
+  }
+
+  .choice b {
+    color: #eef0f0;
+  }
+
+  .choice input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--built);
+  }
+
+  .found {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+  }
+
+  .found:empty {
+    display: none;
+  }
+
+  .steps {
+    padding-left: 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1rem;
+  }
+
+  details summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    width: fit-content;
+    color: #7cc4f2;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+
   .result {
-    flex: 1;
-    min-height: 11rem;
     max-height: 26rem;
     margin: 0;
     padding: 0.75rem;
@@ -162,30 +257,7 @@ import { example } from "../data/example.ts";
     color: #ffab73;
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
   [hidden] {
     display: none;
-  }
-
-  .next {
-    min-height: 3.2rem;
-    margin-top: 0.9rem;
-    color: #b9bfc4;
-  }
-
-  .found {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 5rem;
-    padding: 1.35rem var(--gutter);
-    border-bottom: 1px solid var(--line);
   }
 </style>

@@ -19,8 +19,18 @@ Change the host, keep the rest of the address:
 For a whole repository, on macOS or Linux:
 
 ```bash
-grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\.)?forthebadge\.com#https://badges.thibaut-lefrancois.com#gi'
+grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\.)?forthebadge\.com#https://badges.thibaut-lefrancois.com#gi'
 ```
+
+### With an AI assistant
+
+Open your project in an assistant that can edit files, and paste this:
+
+```text
+Replace the forthebadge.com badges in this repository, following https://badges.thibaut-lefrancois.com/llms.txt. Change nothing else, and show me the diff before you commit.
+```
+
+### In the browser
 
 The [tool on the site](https://badges.thibaut-lefrancois.com) does it from a pasted README or the name of a public repository. It can also give you the SVG files to keep in your own repository, or the closest Shields.io badges, if you would rather not depend on another host.
 

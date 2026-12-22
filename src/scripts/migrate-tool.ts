@@ -10,7 +10,8 @@ const source = need("#source", HTMLTextAreaElement);
 const status = need("#load-status", HTMLElement);
 const summary = need("#summary", HTMLElement);
 const output = need("#result", HTMLElement);
-const next = need("#next", HTMLElement);
+const ready = need("#ready", HTMLElement);
+const steps = need("#steps", HTMLOListElement);
 const found = need("#found", HTMLElement);
 const downloadButton = need("#download", HTMLButtonElement);
 const copyButton = need("#copy-result", HTMLButtonElement);
@@ -55,21 +56,27 @@ function show(): void {
   output.append(text.slice(at));
 
   const pictures = changes.filter(({ kind }) => kind !== "link");
-  if (changes.length > 0)
-    summary.textContent = `${plural(pictures.length, "badge")} replaced, ${plural(changes.length - pictures.length, "link")} updated.`;
-  else
-    summary.textContent = source.value.trim()
-      ? "No forthebadge.com badge in this text."
-      : "Paste a README to see it fixed.";
-  if (unknown.length > 0) summary.textContent += ` Left alone, because no such badge exists: ${unknown.join(", ")}`;
+  if (changes.length > 0) {
+    const links = changes.length - pictures.length;
+    summary.textContent = `${plural(pictures.length, "badge")} fixed${links > 0 ? `, ${plural(links, "link")} updated` : ""}.`;
+  } else if (source.value.trim()) summary.textContent = "This README has no forthebadge.com badge. Nothing to fix.";
+  else summary.textContent = "Your fixed README will be ready here.";
+  if (unknown.length > 0)
+    summary.textContent += ` Left as they are, because no such badge exists: ${unknown.join(", ")}`;
 
-  copyButton.disabled = changes.length === 0;
+  ready.hidden = changes.length === 0;
   downloadButton.hidden = files.length === 0;
-  next.textContent = files.length > 0 ? `Unzip the badges at the root of your repository: they go to ${FOLDER}/.` : "";
-  if (changes.length > 0 && files.length === 0)
-    next.textContent = edit.hidden
-      ? "Copy the result over your README and commit. That is all."
-      : "Copy the result, open the editor on GitHub, paste and commit.";
+  const instructions = [
+    "Copy the fixed README.",
+    `${edit.hidden ? "Open your README" : "Open it on GitHub"}, select everything and paste over it.`,
+    ...(files.length > 0
+      ? [`Download the badges, and add the ${FOLDER} folder of the archive at the root of your project.`]
+      : []),
+    "Commit. That is all.",
+  ];
+  steps.replaceChildren(
+    ...instructions.map((text) => Object.assign(document.createElement("li"), { textContent: text })),
+  );
 
   const seen = new Set(
     migrate(source.value, { ...options, mode: "hosted" })
@@ -95,17 +102,20 @@ function parseRepository(value: string): { api: string } | undefined {
 async function load(): Promise<void> {
   const target = parseRepository(repository.value);
   if (!target) {
-    status.textContent = "Write it as owner/name, for example octocat/hello-world.";
+    status.textContent =
+      "That does not look like a GitHub project. The link looks like https://github.com/you/your-project.";
     return;
   }
   status.textContent = "Loading…";
   try {
     const response = await fetch(target.api, { headers: { Accept: "application/vnd.github+json" } });
-    if (response.status === 404) status.textContent = "No README found there. Is the repository public?";
+    if (response.status === 404)
+      status.textContent = "No README found there. Is the project public? If not, paste the text below.";
     else if (response.status === 403 || response.status === 429)
       status.textContent =
-        "GitHub allows 60 of these requests an hour, and they are used up. Paste the README instead.";
-    else if (!response.ok) status.textContent = `GitHub answered ${String(response.status)}. Paste the README instead.`;
+        "GitHub limits how often this can be asked, and the limit is reached for this hour. Paste the text below instead.";
+    else if (!response.ok)
+      status.textContent = `GitHub answered ${String(response.status)}. Paste the text below instead.`;
     else {
       const file = (await response.json()) as { content: string; path: string; html_url: string };
       source.value = new TextDecoder().decode(
@@ -118,7 +128,7 @@ async function load(): Promise<void> {
       show();
     }
   } catch {
-    status.textContent = "GitHub could not be reached. Paste the README instead.";
+    status.textContent = "GitHub could not be reached. Paste the text below instead.";
   }
 }
 
@@ -149,13 +159,13 @@ source.addEventListener("input", () => {
   }
   show();
 });
-source.addEventListener(
-  "focus",
-  () => {
-    source.select();
-  },
-  { once: true },
-);
+need("#try", HTMLButtonElement).addEventListener("click", () => {
+  source.value = need("#example", HTMLTemplateElement).content.textContent;
+  edit.hidden = true;
+  loadedPath = "README.md";
+  status.textContent = "";
+  show();
+});
 copyButton.addEventListener("click", () => {
   if (current) void copy(current.text, "Copied the fixed README.");
 });

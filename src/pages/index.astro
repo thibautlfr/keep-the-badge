@@ -3,12 +3,13 @@ import BadgeTitle from "../components/BadgeTitle.astro";
 import Gallery from "../components/Gallery.astro";
 import MigrateTool from "../components/MigrateTool.astro";
 import { HOST, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import { prompt } from "../data/ai.ts";
 import { badges } from "../data/catalog.ts";
 import Page from "../layouts/Page.astro";
 
 const bare = HOST.replace("https://", "");
 const count = badges.length;
-const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\\.)?forthebadge\\.com#${HOST}#gi'`;
+const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\\.)?forthebadge\\.com#${HOST}#gi'`;
 ---
 
 <Page
@@ -19,40 +20,90 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
     <h1>
       <span class="light">Keep the</span> <span class="deep">Badge</span>
     </h1>
-    <p class="wrap">
-      forthebadge.com stops serving badges on <time datetime="2026-12-31">December 31, 2026</time>, and every README
-      that uses it gets broken images. The same {count} badges live here, at the same paths. Fix yours below.
-    </p>
+    <div class="wrap intro">
+      <div>
+        <p>
+          The badges of forthebadge.com disappear on <time datetime="2026-12-31">December 31, 2026</time>. If your
+          README uses them, it will show broken images. The same {count} badges are kept here, and your README takes a
+          minute to fix.
+        </p>
+        <p class="routes">
+          <a class="button" href="#fix">
+            Fix my README
+          </a>
+          <a class="button second" href="#ai">
+            Let my AI do it
+          </a>
+          <a class="button second" href="#badges">
+            Browse the badges
+          </a>
+        </p>
+      </div>
+      <dl class="fate">
+        <div>
+          <dt>If you do nothing</dt>
+          <dd>
+            <span class="broken">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path fill="none" stroke="currentColor" d="M2.5 1.5h7l4 4v9h-11zM9.5 1.5v4h4M2.5 11l3-3 2 2 2-3 4 4" />
+              </svg>{" "}
+              forthebadge
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt>Once fixed</dt>
+          <dd>
+            <img src="/badges/built-with-love.svg" alt="built with love" width="152" height="35" />
+          </dd>
+        </div>
+      </dl>
+    </div>
   </header>
 
-  <section aria-label="Fix a README">
+  <section id="fix" aria-label="Fix a README">
     <MigrateTool />
+  </section>
+
+  <section class="wrap" id="ai">
+    <BadgeTitle light="Let your" deep="AI do it" family="uses" />
+    <div class="split">
+      <div class="prose">
+        <p>
+          Working with Claude Code, Codex, Cursor, Copilot or another assistant that can edit your files? Open your
+          project in it and give it this message. It is the quickest way when you have several projects.
+        </p>
+        <p>
+          <button class="button uses" type="button" data-copy={prompt} data-said="Copied. Paste it to your assistant.">
+            Copy the message
+          </button>
+        </p>
+        <p class="quiet">
+          Assistants can read everything they need in <a href="/llms.txt">llms.txt</a> and{" "}
+          <a href="/badges.json">badges.json</a>.
+        </p>
+      </div>
+      <pre class="command" tabindex="0">{prompt}</pre>
+    </div>
   </section>
 
   <section class="wrap" id="by-hand">
     <BadgeTitle light="Fix it" deep="by hand" family="made" />
-    <div class="ways">
+    <div class="split">
       <div class="prose">
-        <h3>Change the host</h3>
+        <h3>One README</h3>
         <p>
-          Replace <code>forthebadge.com</code> with <code>{bare}</code>. Paths stay the same, custom badges from the old
-          generator included.
+          In every badge address, replace <code>forthebadge.com</code> with <code>{bare}</code>. The rest of the address
+          stays the same, even for badges made with the old generator.
         </p>
       </div>
       <div class="prose">
-        <h3>Do a whole repository</h3>
-        <p>Run this at its root (macOS or Linux), look at the diff, commit.</p>
+        <h3>A whole project, in a terminal</h3>
+        <p>On macOS or Linux, run this in the folder of the project, then check the changes and commit.</p>
         <pre class="command" tabindex="0">{sed}</pre>
-        <button class="button second" type="button" data-copy={sed}>
+        <button class="button second" type="button" data-copy={sed} data-said="Copied the command.">
           Copy the command
         </button>
-      </div>
-      <div class="prose">
-        <h3>Depend on nobody</h3>
-        <p>
-          Choose “Files in my repository” in the tool above. The badges become files of your project, and no host can
-          take them away again, this one included.
-        </p>
       </div>
     </div>
   </section>
@@ -79,7 +130,7 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
 
   <section class="wrap" id="questions">
     <BadgeTitle light="Fair" deep="questions" family="plain" />
-    <dl>
+    <dl class="answers">
       <div>
         <dt>Will this one close too?</dt>
         <dd>
@@ -129,7 +180,10 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
   import { copy } from "../scripts/notice.ts";
 
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]"))
-    button.addEventListener("click", () => void copy(button.dataset["copy"] ?? "", "Copied the command."));
+    button.addEventListener(
+      "click",
+      () => void copy(button.dataset["copy"] ?? "", button.dataset["said"] ?? "Copied."),
+    );
 </script>
 
 <style>
@@ -169,12 +223,65 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
     font-weight: 900;
   }
 
-  .hero p {
-    max-width: 66rem;
-    padding-block: 1.75rem 2rem;
+  .intro {
+    display: grid;
+    align-items: center;
+    gap: 2rem 4rem;
+    padding-block: 2.25rem 2.5rem;
+  }
+
+  .intro p {
+    max-width: 44rem;
     font-size: clamp(1.125rem, 1rem + 0.6vw, 1.4rem);
     line-height: 1.45;
     text-wrap: pretty;
+  }
+
+  .intro .routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .routes .button:not(.second) {
+    background: var(--built);
+    color: var(--on-light);
+  }
+
+  .fate {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    margin: 0;
+  }
+
+  .fate dt {
+    margin-bottom: 0.5rem;
+    color: var(--quiet);
+    font: 400 1rem/1.3 var(--text);
+  }
+
+  .fate dd {
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+    margin: 0;
+  }
+
+  .broken {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--line);
+    color: var(--quiet);
+  }
+
+  @media (width >= 60rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
   }
 
   section.wrap {
@@ -185,15 +292,15 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
     font: 800 1.125rem/1.3 var(--heavy);
   }
 
-  .ways {
+  .split {
     display: grid;
     gap: 2.5rem 3rem;
     margin-top: 2rem;
   }
 
   @media (width >= 60rem) {
-    .ways {
-      grid-template-columns: 1fr 1.4fr 1fr;
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
   }
 
@@ -202,9 +309,11 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
   }
 
   .command {
-    padding: 0.75rem;
+    margin: 0;
+    padding: 0.9rem 1rem;
     overflow: auto;
     background: var(--wash);
+    line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -213,24 +322,24 @@ const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 per
     margin-top: 1.75rem;
   }
 
-  dl {
+  .answers {
     display: grid;
     gap: 2.25rem 3rem;
     margin-top: 2rem;
   }
 
   @media (width >= 60rem) {
-    dl {
+    .answers {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       max-width: 72rem;
     }
   }
 
-  dt {
+  .answers dt {
     font: 800 1.0625rem/1.35 var(--heavy);
   }
 
-  dd {
+  .answers dd {
     max-width: var(--measure);
     margin-top: 0.4rem;
   }
