@@ -80,20 +80,26 @@ export function renderBadge(spec: Spec, glyphs: Glyphs, icons: Icons = {}): stri
   for (const panel of spec.panels) {
     const text = drawText(panel, glyphs);
     const outline = panel.icon && Object.hasOwn(icons, panel.icon.slug) ? icons[panel.icon.slug] : undefined;
-    const iconSpace = panel.icon && outline ? panel.icon.size + ICON_GAP : 0;
+    const gap = panel.label ? ICON_GAP : 0;
+    const iconSpace = panel.icon && outline ? panel.icon.size + gap : 0;
     const width = text.width + iconSpace + PADDING * 2;
     // Half a unit of overlap keeps a light seam from showing between two panels at odd scales.
     backgrounds += `<path fill="${panel.background}" d="M${String(round(Math.max(0, x - 0.5)))} 0H${String(round(x + width))}V${String(HEIGHT)}H${String(round(Math.max(0, x - 0.5)))}z"/>`;
     const isLeft = panel.icon?.position === "left";
     if (panel.icon && outline) {
-      const iconX = isLeft ? x + PADDING : x + PADDING + text.width + ICON_GAP;
+      const iconX = isLeft ? x + PADDING : x + PADDING + text.width + gap;
       content += `<path fill="${panel.icon.color}" transform="translate(${String(round(iconX))} ${String(round((HEIGHT - panel.icon.size) / 2))}) scale(${(panel.icon.size / 24).toFixed(4)})" d="${outline}"/>`;
     }
     content += text.at(x + PADDING + (isLeft ? iconSpace : 0));
     x += width;
   }
   const width = round(x);
-  const title = escapeXml(spec.panels.map(({ label }) => label).join(" "));
+  const title = escapeXml(
+    spec.panels
+      .map(({ label }) => label)
+      .join(" ")
+      .trim(),
+  );
   const clip =
     spec.radius > 0
       ? `<clipPath id="r"><rect width="${String(width)}" height="${String(HEIGHT)}" rx="${String(spec.radius)}"/></clipPath>`

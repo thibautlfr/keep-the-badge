@@ -63,12 +63,22 @@ describe("renderBadge", () => {
     expect(Math.abs(width - 208)).toBeLessThan(12);
   });
 
+  it("draws a panel without words, as the original did", async () => {
+    const width = async (query: string): Promise<number> => (await sharp(Buffer.from(draw(query))).metadata()).width;
+    const words = await width("primaryLabel=a&secondaryLabel=b");
+    const blank = await width("primaryLabel=%20&secondaryLabel=b");
+    expect(blank).toBeGreaterThan(45);
+    expect(blank).toBeLessThan(words);
+    expect(draw("primaryLabel=%20&primaryIcon=python&secondaryLabel=b")).toContain("M0 0h24v24H0z");
+    expect(parseSpec(new URLSearchParams("primaryLabel=&secondaryLabel=b"))).toBe("primaryLabel is missing.");
+  });
+
   it("draws every custom badge found in public READMEs", async () => {
     const queries = addresses
       .filter((address) => address.includes("/generate?"))
       .map((address) => address.slice(address.indexOf("?") + 1).replaceAll("&amp;", "&"))
-      // GitHub's search cuts its excerpts, sometimes in the middle of an address
-      .filter((query) => typeof parseSpec(new URLSearchParams(query)) !== "string");
+      // GitHub's search cuts its excerpts, sometimes before the second label
+      .filter((query) => /primaryLabel=[^&]/.test(query) && /secondaryLabel=[^&]/.test(query));
     expect(queries.length).toBeGreaterThan(20);
     for (const query of queries) {
       const { width, height } = await sharp(Buffer.from(draw(query))).metadata();
