@@ -23,7 +23,7 @@ pnpm cli:build               # bundles the npx command
 - Anything read from a query string goes through `src/core/spec.ts`. No string is pasted into an SVG without `escapeXml`.
 - `src/core/` uses neither the DOM nor Node.
 - The migration rules live in `src/core/migrate.ts`. When they change, `src/pages/llms.txt.ts` and `src/data/ai.ts` change too.
-- No analytics, no cookie, no third-party request, no inline script.
+- No analytics script, no cookie, no third-party request, no inline script.
 - Never present the project as For the Badge's official successor.
 - English everywhere. No em dashes, no "it's not X, it's Y", no forced triads, no emoji. Conventional Commits, no attribution line.
 - `main` is protected: a branch, a pull request, a squash merge.

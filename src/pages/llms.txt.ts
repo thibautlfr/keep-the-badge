@@ -60,6 +60,8 @@ Names: ${listed.join(", ")}
 
 Example: ${HOST}/api/badges/generate?primaryLabel=made+with&secondaryLabel=docker&secondaryIcon=docker
 
+Limit: 100,000 custom badges a day for all users together, then they fail until midnight UTC. The listed badges are static files and have no limit. For a badge that must always show, save the SVG in the repository.
+
 Do not use it for a build status or a version: Shields.io does those.
 
 ## More
