@@ -1,22 +1,21 @@
 // Rebuilds src/data/glyphs.json: the outlines custom badges are drawn with, so they look the same on
 // every machine (an SVG shown in an <img> cannot load a web font).
 //
-// The two variable fonts are not in the repository. Download them from github.com/google/fonts
-// (ofl/roboto and ofl/montserrat, both under the SIL Open Font License), then:
-//   pnpm glyphs path/to/Roboto.ttf path/to/Montserrat.ttf
+// The fonts are not in the repository. Download the variable Roboto.ttf and Montserrat.ttf from
+// github.com/google/fonts (ofl/roboto and ofl/montserrat, both under the SIL Open Font License), and
+// freeze each weight with fonttools. opentype.js can do it too, but it misreads some variations: the
+// full stop of Roboto became a line and the Q of Montserrat collapsed.
+//   fonttools varLib.instancer Roboto.ttf wght=500 wdth=100 -o fonts/roboto-500.ttf      (and 800)
+//   fonttools varLib.instancer Montserrat.ttf wght=500 -o fonts/montserrat-500.ttf       (and 800)
+//   pnpm glyphs fonts
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import opentype from "opentype.js";
 
-const [roboto, montserrat] = process.argv.slice(2);
-if (!roboto || !montserrat) throw new Error("Usage: pnpm glyphs <Roboto.ttf> <Montserrat.ttf>");
+const folder = process.argv[2];
+if (!folder) throw new Error("Usage: pnpm glyphs <folder of the four frozen fonts>");
 
-const FACES = [
-  { face: "roboto-500", file: roboto, wght: 500 },
-  { face: "roboto-800", file: roboto, wght: 800 },
-  { face: "montserrat-500", file: montserrat, wght: 500 },
-  { face: "montserrat-800", file: montserrat, wght: 800 },
-];
+const FACES = ["roboto-500", "roboto-800", "montserrat-500", "montserrat-800"];
 
 /** Basic Latin, Latin-1, and the punctuation that word processors insert. */
 const CHARACTERS = [
@@ -51,20 +50,20 @@ function outline(commands: Command[], scale: number): string {
 }
 
 const faces: Record<string, unknown> = {};
-for (const { face, file, wght } of FACES) {
-  const bytes = await readFile(file);
+for (const face of FACES) {
+  const bytes = await readFile(path.join(folder, `${face}.ttf`));
   const font = opentype.parse(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
-  font.variation.set({ wght });
   const scale = 1000 / font.unitsPerEm;
   const glyphs: Record<string, [number, string]> = {};
   for (const character of CHARACTERS) {
     const glyph = font.charToGlyph(character);
     if (glyph.index === 0) continue;
-    const drawn = font.variation.getTransform(glyph, { wght });
-    glyphs[character] = [Math.round(drawn.advanceWidth * scale), outline(drawn.path.commands as Command[], scale)];
+    glyphs[character] = [
+      Math.round((glyph.advanceWidth ?? 0) * scale),
+      outline(glyph.path.commands as Command[], scale),
+    ];
   }
-  const capital = font.variation.getTransform(font.charToGlyph("H"), { wght });
-  const top = Math.max(...(capital.path.commands as Command[]).map(({ y }) => y ?? 0));
+  const top = Math.max(...(font.charToGlyph("H").path.commands as Command[]).map(({ y }) => y ?? 0));
   faces[face] = { capHeight: Math.round(top * scale), glyphs };
 }
 
