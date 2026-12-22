@@ -64,8 +64,8 @@ export function migrate(text: string, options: Options): Migration {
   const files = new Map<string, BadgeFile>();
 
   const result = text.replace(ADDRESS, (match) => {
-    // Punctuation that ends a sentence, or closes Markdown, is not part of the address.
-    const from = match.replace(/[.,;:!?*`|]+$/, "");
+    // Punctuation that ends a sentence, or closes Markdown, is not part of the address, even as an entity.
+    const from = match.replace(/(?:&#\d+;|[.,;:!?*`|])+$/, "");
     const rest = match.slice(from.length);
     // In HTML the separators of a query string may be written as entities.
     const url = new URL(from.replace(/^(?:https?:)?\/\//i, "https://").replaceAll("&amp;", "&"));

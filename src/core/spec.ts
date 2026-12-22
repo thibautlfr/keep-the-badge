@@ -13,6 +13,9 @@ export interface Panel {
   face: Face;
   transform: Transform;
   opacity: number;
+  /** Degrees, around the middle of the words. */
+  rotation?: number;
+  shadow?: { color: string; x: number; y: number; blur: number };
   icon?: { slug: string; color: string; size: number; position: "left" | "right" };
 }
 
@@ -22,7 +25,7 @@ export interface Spec {
   radius: number;
 }
 
-export const LABEL_LIMIT = 80;
+export const LABEL_LIMIT = 200;
 
 const SIDES = ["primary", "secondary", "tertiary"] as const;
 const BACKGROUNDS = ["#31C4F3", "#389AD5", "#2674A4"] as const;
@@ -40,10 +43,19 @@ function number(value: string | null, fallback: number, min: number, max: number
   return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
 }
 
-function face(family: string | null, weight: string | null, isFirst: boolean): Face {
-  const name = family ? (/montserrat/i.test(family) ? "montserrat" : "roboto") : isFirst ? "roboto" : "montserrat";
-  // The original's default for the first panel is 600, which its own static badges draw as a medium.
-  return `${name}-${number(weight, isFirst ? 600 : 900, 100, 900) > 600 ? "800" : "500"}`;
+function face(family: string | null, weight: string | null, isSecond: boolean): Face {
+  const name = family ? (/montserrat/i.test(family) ? "montserrat" : "roboto") : isSecond ? "montserrat" : "roboto";
+  // The original's defaults are 600, 900 and 500. Its own static badges draw 600 as a medium.
+  return `${name}-${number(weight, isSecond ? 900 : 600, 100, 900) > 600 ? "800" : "500"}`;
+}
+
+/** The original drew a shadow only with a colour, and an offset or a blur. */
+function shadow(get: (name: string) => string | null): Panel["shadow"] {
+  const tint = color(get("TextShadowColor"), "transparent");
+  const x = number(get("TextShadowOffsetX"), 0, -20, 20);
+  const y = number(get("TextShadowOffsetY"), 0, -20, 20);
+  const blur = number(get("TextShadowBlur"), 0, 0, 10);
+  return tint === "transparent" || (x === 0 && y === 0 && blur === 0) ? undefined : { color: tint, x, y, blur };
 }
 
 /** Reads a query string. Returns the reason in words when a badge cannot be drawn from it. */
@@ -61,6 +73,8 @@ export function parseSpec(query: URLSearchParams): Spec | string {
     if (label.length > LABEL_LIMIT) return `${side}Label is longer than ${String(LABEL_LIMIT)} characters.`;
     const text = color(get("TextColor"), "#FFFFFF");
     const transform = get("TextTransform") ?? "uppercase";
+    const rotation = number(get("TextRotation"), 0, -360, 360);
+    const cast = shadow(get);
     const slug = (get("Icon") ?? "").toLowerCase();
     panels.push({
       label,
@@ -68,9 +82,11 @@ export function parseSpec(query: URLSearchParams): Spec | string {
       color: text,
       fontSize: number(get("FontSize"), 12, 6, 24),
       letterSpacing: number(get("LetterSpacing"), 2, 0, 10),
-      face: face(get("FontFamily"), get("FontWeight"), index === 0),
+      face: face(get("FontFamily"), get("FontWeight"), index === 1),
       transform: TRANSFORMS.has(transform) ? (transform as Transform) : "uppercase",
       opacity: number(get("TextOpacity"), 1, 0, 1),
+      ...(rotation !== 0 && { rotation }),
+      ...(cast && { shadow: cast }),
       ...(/^[\da-z]{1,60}$/.test(slug) && {
         icon: {
           slug,

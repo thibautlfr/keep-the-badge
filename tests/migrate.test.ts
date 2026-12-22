@@ -57,6 +57,9 @@ describe("migrate", () => {
 
   it("leaves the punctuation around an address in place", () => {
     expect(run("See https://forthebadge.com.").text).toBe(`See ${host}/.`);
+    expect(run("https://forthebadge.com/images/badges/uses-git.svg&#41;").text).toBe(
+      `${host}/images/badges/uses-git.svg&#41;`,
+    );
     expect(run("`https://forthebadge.com/`").text).toBe(`\`${host}/\``);
   });
 

@@ -2,3 +2,11 @@
 /badges/ /#badges 302
 /api /generator/ 302
 /index.html / 301
+/favicon.ico /favicon.svg 302
+/favicon.png /favicon.svg 302
+/logo.svg /favicon.svg 302
+/logo_black.svg /favicon.svg 302
+/company/* /about/ 302
+/legal/* /about/ 302
+/images/badges/:name.png /images/badges/:name.svg 301
+/badges/:name.png /badges/:name.svg 301
