@@ -1,0 +1,191 @@
+---
+import { example } from "../data/example.ts";
+---
+
+<form class="tool" id="tool">
+  <div class="from">
+    <label class="label" for="repository">
+      A public repository on GitHub
+    </label>
+    <div class="load">
+      <input
+        class="field"
+        id="repository"
+        type="text"
+        placeholder="owner/name"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+      />
+      <button class="button" type="submit">
+        Load
+      </button>
+    </div>
+    <p id="load-status" class="status" role="status"></p>
+    <label class="label" for="source">
+      Or your README, pasted here
+    </label>
+    <textarea class="field" id="source" rows="13" spellcheck="false" wrap="off">{example}</textarea>
+  </div>
+
+  <div class="to">
+    <fieldset>
+      <legend class="label">Replace the badges with</legend>
+      <label class="choice">
+        <input type="radio" name="mode" value="hosted" checked /> The same ones, from here
+      </label>
+      <label class="choice">
+        <input type="radio" name="mode" value="copied" /> Files in my repository
+      </label>
+      <label class="choice">
+        <input type="radio" name="mode" value="shields" /> Shields.io lookalikes
+      </label>
+    </fieldset>
+    <p id="summary" class="summary" role="status"></p>
+    <pre id="result" class="result" tabindex="0" aria-label="The fixed README"></pre>
+    <div class="actions">
+      <button class="button" type="button" id="copy-result">
+        Copy the result
+      </button>
+      <button class="button second" type="button" id="download" hidden>
+        Download the badges
+      </button>
+      <a class="button second" id="edit" hidden>
+        Edit on GitHub
+      </a>
+    </div>
+    <p id="next" class="next"></p>
+  </div>
+</form>
+<div class="found" id="found" aria-hidden="true"></div>
+<noscript>
+  <p class="wrap">This tool needs JavaScript. The one-line command below does the same job.</p>
+</noscript>
+
+<script>
+  import "../scripts/migrate-tool.ts";
+</script>
+
+<style>
+  .tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (width >= 60rem) {
+    .tool {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
+
+  .from,
+  .to {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem var(--gutter) 2.25rem;
+  }
+
+  .from {
+    background: var(--wash);
+  }
+
+  .to {
+    background: #1b1c20;
+    color: #eef0f0;
+    --ink: #eef0f0;
+    --line: #4a4f56;
+    --focus: #7cc4f2;
+  }
+
+  .to .button:not(.second) {
+    background: var(--built);
+    color: var(--on-light);
+  }
+
+  .load {
+    display: flex;
+  }
+
+  .load .button {
+    flex: none;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .status {
+    min-height: 1.6rem;
+    margin-block: 0.35rem 0.75rem;
+    color: var(--quiet);
+  }
+
+  textarea {
+    flex: 1;
+    min-height: 16rem;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.25rem;
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  .choice input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--built);
+  }
+
+  .summary {
+    margin-block: 1.1rem 0.5rem;
+    font-weight: 600;
+  }
+
+  .result {
+    flex: 1;
+    min-height: 11rem;
+    max-height: 26rem;
+    margin: 0;
+    padding: 0.75rem;
+    overflow: auto;
+    border: 2px solid var(--line);
+    line-height: 1.6;
+  }
+
+  .result :global(mark) {
+    background: none;
+    color: #ffab73;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  .next {
+    min-height: 3.2rem;
+    margin-top: 0.9rem;
+    color: #b9bfc4;
+  }
+
+  .found {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 5rem;
+    padding: 1.35rem var(--gutter);
+    border-bottom: 1px solid var(--line);
+  }
+</style>

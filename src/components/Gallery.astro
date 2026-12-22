@@ -1,0 +1,126 @@
+---
+import { badges } from "../data/catalog.ts";
+const listed = badges.filter(({ unlisted }) => !unlisted);
+---
+
+<div class="controls">
+  <div class="search">
+    <label class="label" for="search">
+      Find a badge
+    </label>
+    <input class="field" id="search" type="search" placeholder="made with, coffee, license…" autocomplete="off" />
+  </div>
+  <div>
+    <label class="label" for="format">
+      A click copies
+    </label>
+    <select class="field" id="format">
+      <option value="markdown">Markdown</option>
+      <option value="html">HTML</option>
+      <option value="address">The address</option>
+    </select>
+  </div>
+</div>
+<ul class="gallery" id="gallery">
+  {listed.map(({ name, left, right, width, height, featured }) => (
+    <li data-words={`${left} ${right} ${name}`.toLowerCase()}>
+      <button
+        type="button"
+        data-path={`/images/${featured ? "featured" : "badges"}/${name}.svg`}
+        data-alt={`${left} ${right}`}
+      >
+        <img
+          src={`/${featured ? "featured" : "badges"}/${name}.svg`}
+          alt={`${left} ${right}`}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    </li>
+  ))}
+</ul>
+<p id="none" hidden>
+  No badge says that yet. <a href="/generator/">Make it</a>.
+</p>
+
+<script>
+  import { HOST } from "../config.ts";
+  import { copy, need } from "../scripts/notice.ts";
+
+  const search = need("#search", HTMLInputElement);
+  const format = need("#format", HTMLSelectElement);
+  const gallery = need("#gallery", HTMLUListElement);
+  const none = need("#none", HTMLElement);
+  const items = [...gallery.children].filter((item) => item instanceof HTMLLIElement);
+
+  function filter(): void {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const item of items) {
+      item.hidden = !words.every((word) => item.dataset["words"]?.includes(word));
+      if (!item.hidden) shown++;
+    }
+    none.hidden = shown > 0;
+  }
+
+  search.addEventListener("input", filter);
+  gallery.addEventListener("click", (event) => {
+    const button = event.target instanceof Element ? event.target.closest("button") : null;
+    if (!button) return;
+    const address = HOST + (button.dataset["path"] ?? "");
+    const alt = button.dataset["alt"] ?? "";
+    const text =
+      {
+        markdown: `![${alt}](${address})`,
+        html: `<img src="${address}" alt="${alt.replaceAll('"', "&quot;")}">`,
+        address,
+      }[format.value] ?? address;
+    void copy(text, `Copied “${alt}”.`);
+  });
+  // The browser may restore the search after a reload
+  filter();
+</script>
+
+<style>
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block: 1.75rem;
+  }
+
+  .search {
+    flex: 0 1 22rem;
+  }
+
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: copy;
+  }
+
+  button:hover {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--focus);
+  }
+</style>

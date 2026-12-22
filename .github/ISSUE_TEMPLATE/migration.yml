@@ -1,0 +1,17 @@
+name: A badge does not migrate
+description: An address from forthebadge.com that the tool misses or gets wrong
+labels: [migration]
+body:
+  - type: input
+    id: address
+    attributes:
+      label: The address, as written in your README
+      placeholder: https://forthebadge.com/images/badges/…
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you got, and what you expected
+    validations:
+      required: true

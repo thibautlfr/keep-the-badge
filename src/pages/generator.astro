@@ -1,0 +1,293 @@
+---
+import BadgeTitle from "../components/BadgeTitle.astro";
+import Page from "../layouts/Page.astro";
+
+const sides = [
+  { side: "primary", name: "First panel", label: "Made with", background: "#ef4041" },
+  { side: "secondary", name: "Second panel", label: "patience", background: "#c1282d" },
+  { side: "tertiary", name: "Third panel", label: "and tea", background: "#8f1c21" },
+];
+const pairs = [
+  ["Orange", "#e36d25", "#d15d27", "#a9481c"],
+  ["Red", "#ef4041", "#c1282d", "#8f1c21"],
+  ["Blue", "#31c4f3", "#389ad5", "#2674a4"],
+  ["Green", "#c1d72f", "#5d9741", "#41702b"],
+  ["Teal", "#38c1d0", "#45a4b8", "#2f7a8b"],
+  ["Slate", "#a7bfc1", "#5593c8", "#3d6f9b"],
+  ["Black", "#555555", "#1c1c1d", "#000000"],
+];
+---
+
+<Page
+  title="Make your own badge | Keep the Badge"
+  description="Write a README badge in the style of For the Badge: your words, your colours, an icon. Get an address to paste or an SVG to keep."
+>
+  <div class="wrap top">
+    <BadgeTitle light="Make" deep="your own" family="powered" as="h1" />
+    <form id="generator">
+      <div class="preview">
+        <div class="on-light">
+          <img id="preview-light" alt="" />
+        </div>
+        <div class="on-dark">
+          <img id="preview-dark" alt="" />
+        </div>
+      </div>
+
+      <div class="output">
+        <label class="label" for="markdown">
+          Markdown for your README
+        </label>
+        <textarea class="field" id="markdown" rows="4" readonly spellcheck="false"></textarea>
+        <div class="actions">
+          <button class="button powered" type="button" id="copy-markdown">
+            Copy the Markdown
+          </button>
+          <button class="button second" type="button" id="save">
+            Download the SVG
+          </button>
+        </div>
+      </div>
+
+      <div class="settings">
+        <fieldset class="pairs">
+          <legend class="label">Colours</legend>
+          <div>
+            {pairs.map(([name, ...colors]) => (
+              <button type="button" data-colors={colors.join(" ")} title={name}>
+                <svg viewBox="0 0 48 28" width="48" height="28" aria-hidden="true">
+                  <path fill={colors[0]} d="M0 0h24v28H0z" />
+                  <path fill={colors[1]} d="M24 0h24v28H24z" />
+                </svg>
+                <span class="visually-hidden">{name}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        {sides.map(({ side, name, label, background }) => (
+          <fieldset class="panel" id={side} disabled={side === "tertiary"} hidden={side === "tertiary"}>
+            <legend class="visually-hidden">{name}</legend>
+            <div class="words">
+              <label class="label" for={`${side}Label`}>
+                {name}
+              </label>
+              <input
+                class="field"
+                id={`${side}Label`}
+                name={`${side}Label`}
+                value={label}
+                maxlength="80"
+                autocomplete="off"
+              />
+            </div>
+            <div>
+              <label class="label" for={`${side}BGColor`}>
+                Panel
+              </label>
+              <input type="color" id={`${side}BGColor`} name={`${side}BGColor`} value={background} />
+            </div>
+            <div>
+              <label class="label" for={`${side}TextColor`}>
+                Words
+              </label>
+              <input type="color" id={`${side}TextColor`} name={`${side}TextColor`} value="#ffffff" />
+            </div>
+            <div class="icon">
+              <label class="label" for={`${side}Icon`}>
+                Icon
+              </label>
+              <input
+                class="field"
+                id={`${side}Icon`}
+                name={`${side}Icon`}
+                list="icons"
+                placeholder="python, docker…"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+              />
+            </div>
+          </fieldset>
+        ))}
+        <datalist id="icons"></datalist>
+
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" id="three" /> A third panel
+          </label>
+          <div>
+            <label class="label" for="borderRadius">
+              Corners
+            </label>
+            <input type="range" id="borderRadius" name="borderRadius" min="0" max="17" value="0" />
+          </div>
+          <div>
+            <label class="label" for="scale">
+              Size
+            </label>
+            <select class="field" id="scale" name="scale">
+              <option value="0.8">Small</option>
+              <option value="1" selected>
+                Normal
+              </option>
+              <option value="1.4">Large</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </form>
+    <p class="prose quiet note">
+      The words are drawn as outlines, so your badge looks the same on every machine. Icons come from
+      <a href="https://simpleicons.org">Simple Icons</a>; brands belong to their owners. Addresses made with the old
+      generator work here too.
+    </p>
+  </div>
+</Page>
+
+<script>
+  import "../scripts/generator.ts";
+</script>
+
+<style>
+  .top {
+    padding-top: 1rem;
+  }
+
+  form {
+    display: grid;
+    gap: 2rem 3rem;
+    margin-top: 2rem;
+  }
+
+  @media (width >= 60rem) {
+    form {
+      grid-template: "preview output" auto "settings settings" auto / 1fr 1fr;
+    }
+
+    .settings {
+      grid-area: settings;
+    }
+  }
+
+  .preview {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    min-height: 13rem;
+    border: 1px solid var(--line);
+  }
+
+  .preview div {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    min-width: 0;
+  }
+
+  .on-light {
+    background: #fff;
+  }
+
+  .on-dark {
+    background: #0d1117;
+  }
+
+  textarea {
+    resize: vertical;
+    overflow-wrap: anywhere;
+  }
+
+  .actions,
+  .row,
+  .pairs div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+  }
+
+  .actions {
+    margin-top: 0.75rem;
+  }
+
+  .row {
+    gap: 1.25rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .pairs button {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .pairs button:hover svg {
+    outline: 3px solid var(--ink);
+  }
+
+  .panel {
+    display: grid;
+    grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .words {
+    grid-column: 1 / -1;
+  }
+
+  @media (width >= 60rem) {
+    .panel {
+      grid-template-columns: minmax(0, 2fr) 4.5rem 4.5rem minmax(0, 1fr);
+    }
+
+    .words {
+      grid-column: auto;
+    }
+  }
+
+  input[type="color"] {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0.25rem;
+    border: 2px solid var(--line);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  input[type="range"],
+  input[type="checkbox"] {
+    accent-color: var(--powered-deep);
+  }
+
+  input[type="range"] {
+    display: block;
+    height: 2.75rem;
+  }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .check input {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .note {
+    margin-top: 2.5rem;
+  }
+</style>

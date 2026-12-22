@@ -1,0 +1,1609 @@
+[
+ {
+  "name": "0-percent-optimized",
+  "left": "0%",
+  "right": "optimized",
+  "width": 158,
+  "height": 35,
+  "colors": [
+   "e46c17",
+   "d35b09"
+  ]
+ },
+ {
+  "name": "60-percent-of-the-time-works-every-time",
+  "left": "60% of the time",
+  "right": "works every time",
+  "width": 352,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "ages-12",
+  "left": "ages",
+  "right": "12+",
+  "width": 114,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "ages-18",
+  "left": "ages",
+  "right": "18+",
+  "width": 113,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "ages-20-30",
+  "left": "ages",
+  "right": "20-30",
+  "width": 137,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "approved-by-george-costanza",
+  "left": "approved by",
+  "right": "George Costanza",
+  "width": 319,
+  "height": 35,
+  "colors": [
+   "8fc965",
+   "419b5a"
+  ]
+ },
+ {
+  "name": "approved-by-veridian-dynamics",
+  "left": "approved by",
+  "right": "Veridian Dynamics",
+  "width": 333,
+  "height": 35,
+  "colors": [
+   "8fc965",
+   "419b5a"
+  ]
+ },
+ {
+  "name": "as-seen-on-tv",
+  "left": "as seen",
+  "right": "on TV",
+  "width": 164,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "built-by-codebabes",
+  "left": "built by",
+  "right": "code babes",
+  "width": 224,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ],
+  "unlisted": true
+ },
+ {
+  "name": "built-by-crips",
+  "left": "built by",
+  "right": "crips",
+  "width": 167,
+  "height": 35,
+  "colors": [
+   "3bc4f3",
+   "3c9ad5"
+  ],
+  "unlisted": true
+ },
+ {
+  "name": "built-by-developers",
+  "left": "built by",
+  "right": "developers",
+  "width": 256,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-by-hipsters",
+  "left": "built by",
+  "right": "hipsters",
+  "width": 239,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-by-neckbeards",
+  "left": "built by",
+  "right": "neckbeards",
+  "width": 231,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-for-android",
+  "left": "built for",
+  "right": "Android",
+  "width": 241,
+  "height": 35,
+  "colors": [
+   "ea4761",
+   "c13d3b"
+  ]
+ },
+ {
+  "name": "built-with-grammas-recipe",
+  "left": "built with",
+  "right": "gramma's recipe",
+  "width": 295,
+  "height": 35,
+  "colors": [
+   "e36d26",
+   "d15e28"
+  ]
+ },
+ {
+  "name": "built-with-grav",
+  "left": "built with",
+  "right": "Grav",
+  "width": 182,
+  "height": 35,
+  "colors": [
+   "e36d26",
+   "d15e28"
+  ]
+ },
+ {
+  "name": "built-with-love",
+  "left": "built with",
+  "right": "love",
+  "width": 152,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-with-resentment",
+  "left": "built with",
+  "right": "resentment",
+  "width": 249,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-with-science",
+  "left": "built with",
+  "right": "science",
+  "width": 208,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-with-swag",
+  "left": "built with",
+  "right": "swag",
+  "width": 185,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "built-with-wordpress",
+  "left": "built with",
+  "right": "WordPress",
+  "width": 241,
+  "height": 35,
+  "colors": [
+   "e36d25",
+   "d15d27"
+  ]
+ },
+ {
+  "name": "cc-0",
+  "left": "Creative Commons",
+  "right": "0",
+  "width": 220,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "cc-by-nd",
+  "left": "Creative Commons",
+  "right": "BY-ND",
+  "width": 261,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "cc-by-sa",
+  "left": "Creative Commons",
+  "right": "BY-SA",
+  "width": 267,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "cc-by",
+  "left": "Creative Commons",
+  "right": "BY",
+  "width": 230,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "cc-nc-sa",
+  "left": "Creative Commons",
+  "right": "NC-SA",
+  "width": 261,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "cc-nc",
+  "left": "Creative Commons",
+  "right": "NC",
+  "width": 230,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "cc-sa",
+  "left": "Creative Commons",
+  "right": "SA",
+  "width": 230,
+  "height": 35,
+  "colors": [
+   "b0aeaf",
+   "1c1c1d"
+  ]
+ },
+ {
+  "name": "certified-cousin-terio",
+  "left": "certified by",
+  "right": "Cousin Terio",
+  "width": 274,
+  "height": 35,
+  "colors": [
+   "87c7d5",
+   "055383"
+  ]
+ },
+ {
+  "name": "certified-elijah-wood",
+  "left": "certified by",
+  "right": "Elijah Wood",
+  "width": 271,
+  "height": 35,
+  "colors": [
+   "88c7d4",
+   "005384"
+  ]
+ },
+ {
+  "name": "certified-snoop-lion",
+  "left": "certified by",
+  "right": "Snoop Lion",
+  "width": 257,
+  "height": 35,
+  "colors": [
+   "87c7d5",
+   "055383"
+  ]
+ },
+ {
+  "name": "certified-steve-bruhle",
+  "left": "certified by",
+  "right": "Dr. Steve Bruhle",
+  "width": 313,
+  "height": 35,
+  "colors": [
+   "87c7d5",
+   "055383"
+  ]
+ },
+ {
+  "name": "certified-yourboyserge",
+  "left": "certified by",
+  "right": "yourboyserge",
+  "width": 289,
+  "height": 35,
+  "colors": [
+   "88c7d4",
+   "005384"
+  ]
+ },
+ {
+  "name": "check-it-out",
+  "left": "check",
+  "right": "it out",
+  "width": 155,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "compatibility-betamax",
+  "left": "compatibility",
+  "right": "Betamax",
+  "width": 250,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "compatibility-blackberry",
+  "left": "compatibility",
+  "right": "BlackBerry",
+  "width": 279,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "compatibility-club-penguin",
+  "left": "compatibility",
+  "right": "Club Penguin",
+  "width": 292,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "compatibility-emacs",
+  "left": "compatibility",
+  "right": "Emacs",
+  "width": 224,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "compatibility-ie-6",
+  "left": "compatibility",
+  "right": "IE 6",
+  "width": 201,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "compatibility-opera-4",
+  "left": "compatibility",
+  "right": "Opera 4",
+  "width": 240,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "compatibility-pc-load-letter",
+  "left": "compatibility",
+  "right": "PC load letter",
+  "width": 308,
+  "height": 35,
+  "colors": [
+   "ea4560",
+   "c13b3a"
+  ]
+ },
+ {
+  "name": "contains-17-coffee-cups",
+  "left": "contains",
+  "right": "17 coffee cups",
+  "width": 271,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "contains-breadcrumbs",
+  "left": "contains",
+  "right": "breadcrumbs",
+  "width": 271,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "contains-cat-gifs",
+  "left": "contains",
+  "right": "cat GIFs",
+  "width": 230,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "contains-tasty-spaghetti-code",
+  "left": "contains",
+  "right": "tasty spaghetti code",
+  "width": 326,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "contains-technical-debt",
+  "left": "contains",
+  "right": "technical debt",
+  "width": 271,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "ctrl-c-ctrl-v",
+  "left": "Ctrl+C",
+  "right": "Ctrl+V",
+  "width": 201,
+  "height": 35,
+  "colors": [
+   "3bc4f3",
+   "3c9ad5"
+  ]
+ },
+ {
+  "name": "designed-in-etch-a-sketch",
+  "left": "designed in",
+  "right": "Etch-A-Sketch",
+  "width": 282,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "designed-in-inkscape",
+  "left": "designed in",
+  "right": "Inkscape",
+  "width": 264,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "designed-in-ms-paint",
+  "left": "designed in",
+  "right": "MS Paint",
+  "width": 228,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "docker-container",
+  "left": "Docker",
+  "right": "container",
+  "width": 215,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "does-not-contain-msg",
+  "left": "does not contain",
+  "right": "MSG",
+  "width": 235,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "does-not-contain-treenuts",
+  "left": "does not contain",
+  "right": "tree nuts",
+  "width": 292,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "eicar-antivirus-test-string",
+  "left": "EICAR",
+  "right": "antivirus test string",
+  "width": 785,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "fixed-bugs",
+  "left": "fixed",
+  "right": "bugs",
+  "width": 140,
+  "height": 35,
+  "colors": [
+   "3bc4f3",
+   "3c9ad5"
+  ]
+ },
+ {
+  "name": "fo-real",
+  "left": "fo",
+  "right": "real",
+  "width": 111,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "fo-shizzle",
+  "left": "fo",
+  "right": "shizzle",
+  "width": 138,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "fo-sho",
+  "left": "fo",
+  "right": "sho",
+  "width": 102,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "for-robots",
+  "left": "for",
+  "right": "robots",
+  "width": 145,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "for-sharks",
+  "left": "for",
+  "right": "sharks",
+  "width": 145,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "for-you",
+  "left": "for",
+  "right": "you",
+  "width": 112,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "fuck-it-ship-it",
+  "left": "fuck it",
+  "right": "ship it",
+  "width": 171,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "gluten-free",
+  "left": "gluten",
+  "right": "free",
+  "width": 150,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "it-works-why",
+  "left": "it works.",
+  "right": "why?",
+  "width": 185,
+  "height": 35,
+  "colors": [
+   "3bc4f3",
+   "3c9ad5"
+  ]
+ },
+ {
+  "name": "its-not-a-lie-if-you-believe-it",
+  "left": "it's not a lie",
+  "right": "if you believe it",
+  "width": 316,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "just-plain-nasty",
+  "left": "just plain",
+  "right": "nasty",
+  "width": 195,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "kinda-sfw",
+  "left": "kinda",
+  "right": "SFW",
+  "width": 133,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "license-isc",
+  "left": "license",
+  "right": "ISC",
+  "width": 142,
+  "height": 35,
+  "colors": [
+   "555555",
+   "007ec6"
+  ]
+ },
+ {
+  "name": "license-mit",
+  "left": "license",
+  "right": "MIT",
+  "width": 145,
+  "height": 35,
+  "colors": [
+   "555555",
+   "007ec6"
+  ]
+ },
+ {
+  "name": "made-with-c-plus-plus",
+  "left": "made with",
+  "right": "C++",
+  "width": 165,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-c-sharp",
+  "left": "made with",
+  "right": "C#",
+  "width": 159,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-c",
+  "left": "made with",
+  "right": "C",
+  "width": 146,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-cfml",
+  "left": "made with",
+  "right": "CFML",
+  "width": 182,
+  "height": 36,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-crayons",
+  "left": "made with",
+  "right": "crayons",
+  "width": 259,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "made-with-elixir",
+  "left": "made with",
+  "right": "Elixir",
+  "width": 211,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-erlang",
+  "left": "made with",
+  "right": "Erlang",
+  "width": 202,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-flutter",
+  "left": "made with",
+  "right": "Flutter",
+  "width": 216,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "made-with-go",
+  "left": "made with",
+  "right": "Go",
+  "width": 158,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-groovy",
+  "left": "made with",
+  "right": "Groovy",
+  "width": 197,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-java",
+  "left": "made with",
+  "right": "Java",
+  "width": 179,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-javascript",
+  "left": "made with",
+  "right": "JavaScript",
+  "width": 227,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-julia",
+  "left": "made with",
+  "right": "Julia",
+  "width": 211,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-kotlin",
+  "left": "made with",
+  "right": "Kotlin",
+  "width": 203,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-markdown",
+  "left": "made with",
+  "right": "Markdown",
+  "width": 272,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-meteor",
+  "left": "made with",
+  "right": "Meteor",
+  "width": 197,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-next-13",
+  "left": "made with",
+  "right": "Next 13",
+  "width": 209,
+  "height": 35,
+  "colors": [
+   "ffffff",
+   "000000"
+  ]
+ },
+ {
+  "name": "made-with-out-pants",
+  "left": "made with",
+  "right": "out pants",
+  "width": 220,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c13a3a"
+  ]
+ },
+ {
+  "name": "made-with-pug",
+  "left": "made with",
+  "right": "Pug",
+  "width": 169,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-python",
+  "left": "made with",
+  "right": "Python",
+  "width": 231,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-reason",
+  "left": "made with",
+  "right": "Reason",
+  "width": 207,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-ruby",
+  "left": "made with",
+  "right": "Ruby",
+  "width": 206,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-rust",
+  "left": "made with",
+  "right": "Rust",
+  "width": 179,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-swift",
+  "left": "made with",
+  "right": "Swift",
+  "width": 218,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-typescript",
+  "left": "made with",
+  "right": "TypeScript",
+  "width": 240,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "made-with-vue",
+  "left": "made with",
+  "right": "Vue",
+  "width": 170,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "makes-people-smile",
+  "left": "makes people",
+  "right": "smile",
+  "width": 217,
+  "height": 35,
+  "colors": [
+   "31c4f3",
+   "389ad5"
+  ]
+ },
+ {
+  "name": "mom-made-pizza-rolls",
+  "left": "mom made",
+  "right": "pizza rolls",
+  "width": 243,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "no-ragrets",
+  "left": "no",
+  "right": "ragrets",
+  "width": 146,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "not-a-bug-a-feature",
+  "left": "not a bug",
+  "right": "a feature",
+  "width": 220,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c13a3a"
+  ]
+ },
+ {
+  "name": "not-an-issue",
+  "left": "not an",
+  "right": "issue",
+  "width": 153,
+  "height": 35,
+  "colors": [
+   "3ac1d0",
+   "46a4b8"
+  ]
+ },
+ {
+  "name": "oooo-kill-em",
+  "left": "oooo",
+  "right": "kill em",
+  "width": 151,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "open-source",
+  "left": "open",
+  "right": "source",
+  "width": 161,
+  "height": 35,
+  "colors": [
+   "ef4041",
+   "c13a3a"
+  ]
+ },
+ {
+  "name": "powered-by-black-magic",
+  "left": "powered by",
+  "right": "black magic",
+  "width": 260,
+  "height": 35,
+  "colors": [
+   "24020f",
+   "6f0b4f"
+  ]
+ },
+ {
+  "name": "powered-by-case-western-reserve",
+  "left": "powered by",
+  "right": "Case Western Reserve",
+  "width": 360,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-coders-sweat",
+  "left": "powered by",
+  "right": "coder's sweat",
+  "width": 287,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-coffee",
+  "left": "powered by",
+  "right": "coffee",
+  "width": 246,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-comcast",
+  "left": "powered by",
+  "right": "Comcast",
+  "width": 227,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-electricity",
+  "left": "powered by",
+  "right": "electricity",
+  "width": 290,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-energy-drinks",
+  "left": "powered by",
+  "right": "energy drinks",
+  "width": 279,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-flux-capacitor",
+  "left": "powered by",
+  "right": "flux capacitor",
+  "width": 294,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-jeffs-keyboard",
+  "left": "powered by",
+  "right": "Jeff's keyboard",
+  "width": 341,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-netflix",
+  "left": "powered by",
+  "right": "Netflix",
+  "width": 217,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-overtime",
+  "left": "powered by",
+  "right": "overtime",
+  "width": 230,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-oxygen",
+  "left": "powered by",
+  "right": "oxygen",
+  "width": 237,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-phoenix",
+  "left": "powered by",
+  "right": "phoenix",
+  "width": 263,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-pull-requests",
+  "left": "powered by",
+  "right": "pull requests",
+  "width": 287,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-qt",
+  "left": "powered by",
+  "right": "Qt",
+  "width": 169,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-responsibility",
+  "left": "powered by",
+  "right": "responsibility",
+  "width": 287,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-water",
+  "left": "powered by",
+  "right": "water",
+  "width": 227,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "powered-by-watergate",
+  "left": "powered by",
+  "right": "the Watergate",
+  "width": 287,
+  "height": 35,
+  "colors": [
+   "c1d72f",
+   "5d9741"
+  ]
+ },
+ {
+  "name": "pretty-risque",
+  "left": "pretty",
+  "right": "risque",
+  "width": 170,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "reading-6th-grade-level",
+  "left": "reading level",
+  "right": "6th grade",
+  "width": 264,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "thats-how-they-get-you",
+  "left": "that's how",
+  "right": "they get you",
+  "width": 266,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "uses-badges",
+  "left": "uses",
+  "right": "badges",
+  "width": 155,
+  "height": 35,
+  "colors": [
+   "38c1d0",
+   "45a4b8"
+  ]
+ },
+ {
+  "name": "uses-brains",
+  "left": "uses",
+  "right": "brains",
+  "width": 155,
+  "height": 35,
+  "colors": [
+   "38c1d0",
+   "45a4b8"
+  ]
+ },
+ {
+  "name": "uses-css",
+  "left": "uses",
+  "right": "CSS",
+  "width": 118,
+  "height": 35,
+  "colors": [
+   "38c1d0",
+   "45a4b8"
+  ]
+ },
+ {
+  "name": "uses-git",
+  "left": "uses",
+  "right": "Git",
+  "width": 115,
+  "height": 35,
+  "colors": [
+   "38c1d0",
+   "45a4b8"
+  ]
+ },
+ {
+  "name": "uses-h9rbs",
+  "left": "uses",
+  "right": "h9rbs.js",
+  "width": 167,
+  "height": 35,
+  "colors": [
+   "3ac1d0",
+   "46a4b8"
+  ]
+ },
+ {
+  "name": "uses-html",
+  "left": "uses",
+  "right": "HTML",
+  "width": 132,
+  "height": 35,
+  "colors": [
+   "38c1d0",
+   "45a4b8"
+  ]
+ },
+ {
+  "name": "uses-js",
+  "left": "uses",
+  "right": "JS",
+  "width": 106,
+  "height": 35,
+  "colors": [
+   "38c1d0",
+   "45a4b8"
+  ]
+ },
+ {
+  "name": "validated-html2",
+  "left": "validated",
+  "right": "HTML2",
+  "width": 188,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "validated-html5",
+  "left": "validated",
+  "right": "HTML5",
+  "width": 188,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "winter-is-coming",
+  "left": "winter",
+  "right": "is coming",
+  "width": 196,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c8"
+  ]
+ },
+ {
+  "name": "works-on-my-machine",
+  "left": "works on",
+  "right": "my machine",
+  "width": 147,
+  "height": 21,
+  "colors": [
+   "ef4041",
+   "c1282d"
+  ]
+ },
+ {
+  "name": "you-didnt-ask-for-this",
+  "left": "you didn't",
+  "right": "ask for this",
+  "width": 255,
+  "height": 35,
+  "colors": [
+   "a7bfc1",
+   "5593c7"
+  ]
+ },
+ {
+  "name": "featured-built-with-love",
+  "left": "built with",
+  "right": "love",
+  "width": 235,
+  "height": 50,
+  "colors": [
+   "e46c17",
+   "d35b09"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-compatibility-betamax",
+  "left": "compatibility",
+  "right": "Betamax",
+  "width": 380,
+  "height": 50,
+  "colors": [
+   "ffffff",
+   "c13a3a"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-contains-cat-gifs",
+  "left": "contains",
+  "right": "cat GIFs",
+  "width": 351,
+  "height": 50,
+  "colors": [
+   "00c7ff",
+   "009fef"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-fuck-it-ship-it",
+  "left": "fuck it",
+  "right": "ship it",
+  "width": 272,
+  "height": 50,
+  "colors": [
+   "a7bfc1",
+   "5593c9"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-gluten-free",
+  "left": "gluten",
+  "right": "free",
+  "width": 228,
+  "height": 50,
+  "colors": [
+   "00c7ff",
+   "009fef"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-made-with-crayons",
+  "left": "made with",
+  "right": "crayons",
+  "width": 400,
+  "height": 50,
+  "colors": [
+   "a7bfc1",
+   "5593c9"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-oooo-kill-em",
+  "left": "oooo",
+  "right": "kill em",
+  "width": 249,
+  "height": 51,
+  "colors": [
+   "a7bfc1",
+   "5593c9"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-powered-by-electricity",
+  "left": "powered by",
+  "right": "electricity",
+  "width": 455,
+  "height": 50,
+  "colors": [
+   "f4f4f0",
+   "5d9732"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-uses-badges",
+  "left": "uses",
+  "right": "badges",
+  "width": 235,
+  "height": 50,
+  "colors": [
+   "ffffff",
+   "44a4b9"
+  ],
+  "featured": true
+ },
+ {
+  "name": "featured-uses-html",
+  "left": "uses",
+  "right": "HTML",
+  "width": 198,
+  "height": 50,
+  "colors": [
+   "26c7d5",
+   "44a4b9"
+  ],
+  "featured": true
+ }
+]

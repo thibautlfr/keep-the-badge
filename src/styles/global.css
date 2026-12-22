@@ -1,0 +1,255 @@
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource-variable/roboto/wght.css";
+
+/* The site is built like the thing it keeps: a light panel, a dark panel, and the two faces every
+   badge is set in. Colours are the badges' own. */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#fff, #17181b);
+  --wash: light-dark(#f3f4f4, #212327);
+  --ink: light-dark(#1b1c20, #eef0f0);
+  --quiet: light-dark(#575c62, #a9b0b5);
+  --line: light-dark(#d5d9da, #3a3e44);
+  --focus: light-dark(#1d6fa8, #7cc4f2);
+  --link: light-dark(#1d6fa8, #7cc4f2);
+  --on-light: #1b1c20;
+  --on-dark: #fff;
+
+  /* Panel pairs, light then dark, picked from the badge families */
+  --built: #e36d25;
+  --built-deep: #c9541d;
+  --made: #f24f50;
+  --made-deep: #c1282d;
+  --contains: #31c4f3;
+  --contains-deep: #2585bf;
+  --powered: #c1d72f;
+  --powered-deep: #4c8234;
+  --uses: #38c1d0;
+  --uses-deep: #2b8495;
+  --plain: #a7bfc1;
+  --plain-deep: #4279ab;
+
+  --heavy: "Montserrat Variable", montserrat, verdana, sans-serif;
+  --text: "Roboto Variable", roboto, system-ui, sans-serif;
+  --code: ui-monospace, "SF Mono", menlo, consolas, monospace;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --measure: 38rem;
+  --tracking: 0.14em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1.5rem;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--text);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+}
+
+code,
+pre,
+textarea,
+.code {
+  font-family: var(--code);
+  font-size: 0.875rem;
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A heading drawn as a badge */
+.badge-title {
+  display: inline-flex;
+  max-width: 100%;
+  font-size: clamp(1.25rem, 0.95rem + 1.3vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.badge-title > span {
+  display: flex;
+  align-items: center;
+  padding: 0.8em 0.95em;
+}
+
+.badge-title > span:first-child {
+  background: var(--light);
+  color: var(--on-light);
+  font-family: var(--text);
+  font-weight: 500;
+}
+
+.badge-title > span:last-child {
+  background: var(--deep);
+  color: var(--on-dark);
+  font-family: var(--heavy);
+  font-weight: 800;
+}
+
+.built {
+  --light: var(--built);
+  --deep: var(--built-deep);
+}
+.made {
+  --light: var(--made);
+  --deep: var(--made-deep);
+}
+.contains {
+  --light: var(--contains);
+  --deep: var(--contains-deep);
+}
+.powered {
+  --light: var(--powered);
+  --deep: var(--powered-deep);
+}
+.uses {
+  --light: var(--uses);
+  --deep: var(--uses-deep);
+}
+.plain {
+  --light: var(--plain);
+  --deep: var(--plain-deep);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  background: var(--deep, var(--ink));
+  color: var(--on-dark);
+  font: 800 0.8125rem/1.2 var(--heavy);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  filter: none;
+}
+
+.button.second {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--line);
+  background: var(--paper);
+}
+
+.field:hover {
+  border-color: var(--quiet);
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}

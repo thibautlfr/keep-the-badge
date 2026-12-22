@@ -1,0 +1,69 @@
+---
+import BadgeTitle from "../components/BadgeTitle.astro";
+import { ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="About | Keep the Badge"
+  description="Where the badges come from, who keeps them online, how they are licensed, and the legal notice."
+>
+  <div class="wrap top">
+    <BadgeTitle light="About" deep="this site" family="uses" as="h1" />
+    <div class="prose">
+      <p>
+        For the Badge started in 2014 as a joke about “build passing” and ended up in READMEs all over GitHub. On
+        December 31, 2026 its founder, Andrew Fernandes Sbarbaro, closes the service that hosts the images. He leaves
+        the code and the badges to everyone, under the MIT licence.
+      </p>
+      <p>
+        This site keeps those images online, at the same paths, so that repairing a README takes one replacement. It is
+        an independent project: it speaks neither for the original nor for its founder.
+      </p>
+
+      <h2>Credits</h2>
+      <ul>
+        <li>
+          The badges: the <a href={ORIGINAL_REPOSITORY}>For the Badge</a> contributors, MIT licence.
+        </li>
+        <li>
+          The code of this site: <a href={REPOSITORY}>on GitHub</a>, MIT licence.
+        </li>
+        <li>Letters of the custom badges: Roboto and Montserrat, SIL Open Font License.</li>
+        <li>
+          Icons: <a href="https://simpleicons.org">Simple Icons</a>, CC0. Brands and logos belong to their owners.
+        </li>
+      </ul>
+
+      <h2>Your data</h2>
+      <p>
+        No cookies, no analytics, no accounts. A README you paste stays in your browser. When you name a repository,
+        your browser asks GitHub for its README. The host, Cloudflare, sees the address of each request, as any web host
+        does.
+      </p>
+
+      <h2>Legal notice</h2>
+      <p>
+        Published by Thibaut Lefrançois, La Rochelle, France. Contact:
+        <a href="mailto:hello@thibaut-lefrancois.com">hello@thibaut-lefrancois.com</a>. Hosted by Cloudflare, Inc., 101
+        Townsend Street, San Francisco, CA 94107, United States.
+      </p>
+      <p>A badge infringes your rights? Write to the address above and it will be looked at quickly.</p>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .top {
+    padding-top: 1rem;
+  }
+
+  .prose {
+    margin-top: 2rem;
+  }
+
+  h2 {
+    margin-top: 2.5rem;
+    font: 800 1.25rem/1.3 var(--heavy);
+  }
+</style>

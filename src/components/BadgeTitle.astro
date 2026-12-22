@@ -1,0 +1,13 @@
+---
+interface Props {
+  light: string;
+  deep: string;
+  family: "built" | "made" | "contains" | "powered" | "uses" | "plain";
+  as?: "h1" | "h2";
+}
+const { light, deep, family, as: Tag = "h2" } = Astro.props;
+---
+
+<Tag class:list={["badge-title", family]}>
+  <span>{light}</span> <span>{deep}</span>
+</Tag>

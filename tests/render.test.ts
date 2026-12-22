@@ -1,0 +1,100 @@
+import sharp from "sharp";
+import { describe, expect, it } from "vitest";
+import { onRequestGet } from "../functions/api/badges/generate.ts";
+import { renderBadge, type Glyphs } from "../src/core/render.ts";
+import { parseSpec } from "../src/core/spec.ts";
+import glyphData from "../src/data/glyphs.json";
+import addresses from "./addresses.json";
+
+const glyphs = glyphData as unknown as Glyphs;
+const draw = (query: string): string => {
+  const spec = parseSpec(new URLSearchParams(query));
+  if (typeof spec === "string") throw new Error(spec);
+  return renderBadge(spec, glyphs, { python: "M0 0h24v24H0z" });
+};
+const request = (query: string) =>
+  onRequestGet({
+    request: new Request(`https://badges.example/api/badges/generate?${query}`),
+    env: {
+      ASSETS: {
+        fetch: (url) =>
+          Promise.resolve(
+            url.pathname === "/icons/python.json"
+              ? Response.json({ path: "M0 0h24v24H0z" })
+              : new Response("", { status: 404 }),
+          ),
+      },
+    },
+  });
+
+describe("renderBadge", () => {
+  it("never lets a parameter become markup", () => {
+    const attack = `"><script>alert(1)</script><x y='`;
+    const fields = [
+      "Label",
+      "BGColor",
+      "TextColor",
+      "FontFamily",
+      "FontWeight",
+      "FontSize",
+      "LetterSpacing",
+      "TextTransform",
+      "Icon",
+      "IconColor",
+      "IconPosition",
+    ];
+    for (const extra of ["", "漢"]) {
+      const query = new URLSearchParams({ scale: attack, borderRadius: attack });
+      for (const side of ["primary", "secondary"])
+        for (const field of fields) query.set(side + field, attack + (field === "Label" ? extra : ""));
+      const svg = draw(query.toString());
+      expect(svg).not.toMatch(/<script|<x/i);
+      expect(svg.match(/<\w+/g)?.every((tag) => ["<svg", "<title", "<g", "<path", "<text"].includes(tag))).toBe(true);
+    }
+  });
+
+  it("clamps sizes", () => {
+    const svg = draw("primaryLabel=a&secondaryLabel=b&scale=99999&primaryFontSize=1e9&primaryLetterSpacing=1e9");
+    expect(Number(/height="(\d+)"/.exec(svg)?.[1])).toBe(140);
+  });
+
+  it("draws words close to the size of the original static badges", async () => {
+    const { width } = await sharp(Buffer.from(draw("primaryLabel=built with&secondaryLabel=science"))).metadata();
+    expect(Math.abs(width - 208)).toBeLessThan(12);
+  });
+
+  it("draws every custom badge found in public READMEs", async () => {
+    const queries = addresses
+      .filter((address) => address.includes("/generate?"))
+      .map((address) => address.slice(address.indexOf("?") + 1).replaceAll("&amp;", "&"))
+      // GitHub's search cuts its excerpts, sometimes in the middle of an address
+      .filter((query) => typeof parseSpec(new URLSearchParams(query)) !== "string");
+    expect(queries.length).toBeGreaterThan(20);
+    for (const query of queries) {
+      const { width, height } = await sharp(Buffer.from(draw(query))).metadata();
+      expect(width).toBeGreaterThan(20);
+      expect(height).toBeGreaterThan(8);
+    }
+  });
+});
+
+describe("the function", () => {
+  it("answers with an SVG that can only paint itself", async () => {
+    const response = await request("primaryLabel=made with&secondaryLabel=python&secondaryIcon=python");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("image/svg+xml");
+    expect(response.headers.get("Content-Security-Policy")).toContain("sandbox");
+    expect(await response.text()).toContain("M0 0h24v24H0z");
+  });
+
+  it("does without an icon it does not know", async () => {
+    expect((await request("primaryLabel=a&secondaryLabel=b&primaryIcon=../../x")).status).toBe(200);
+    expect((await request("primaryLabel=a&secondaryLabel=b&primaryIcon=nope")).status).toBe(200);
+  });
+
+  it("refuses what it cannot draw", async () => {
+    expect((await request("primaryLabel=a")).status).toBe(400);
+    expect((await request(`primaryLabel=${"a".repeat(81)}&secondaryLabel=b`)).status).toBe(400);
+    expect((await request(`primaryLabel=a&secondaryLabel=b&x=${"a".repeat(5000)}`)).status).toBe(400);
+  });
+});

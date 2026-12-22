@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Grouped and monthly: a site that must stay up for years should not need attention every week.
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups: { all: { patterns: ["*"] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { all: { patterns: ["*"] } }

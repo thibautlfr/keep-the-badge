@@ -1,0 +1,25 @@
+---
+import BadgeTitle from "../components/BadgeTitle.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page title="Not found | Keep the Badge" description="There is no page at this address.">
+  <div class="wrap top">
+    <BadgeTitle light="404" deep="not found" family="made" as="h1" />
+    <p class="prose">
+      Nothing lives at this address. If a README sent you here for a badge, look for it in{" "}
+      <a href="/#badges">the gallery</a>, or
+      <a href="/generator/">make it</a>.
+    </p>
+  </div>
+</Page>
+
+<style>
+  .top {
+    padding-top: 1rem;
+  }
+
+  .prose {
+    margin-top: 2rem;
+  }
+</style>

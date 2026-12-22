@@ -1,0 +1,85 @@
+// A custom badge, read from the query string the original generator used. Everything that ends up in
+// the SVG goes through here: colours match a pattern, numbers are clamped, words are escaped later.
+
+export type Face = "roboto-500" | "roboto-800" | "montserrat-500" | "montserrat-800";
+export type Transform = "uppercase" | "lowercase" | "capitalize" | "none";
+
+export interface Panel {
+  label: string;
+  background: string;
+  color: string;
+  fontSize: number;
+  letterSpacing: number;
+  face: Face;
+  transform: Transform;
+  opacity: number;
+  icon?: { slug: string; color: string; size: number; position: "left" | "right" };
+}
+
+export interface Spec {
+  panels: Panel[];
+  scale: number;
+  radius: number;
+}
+
+export const LABEL_LIMIT = 80;
+
+const SIDES = ["primary", "secondary", "tertiary"] as const;
+const BACKGROUNDS = ["#31C4F3", "#389AD5", "#2674A4"] as const;
+const TRANSFORMS = new Set<string>(["uppercase", "lowercase", "capitalize", "none"]);
+const COLOR = /^(?:#?(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})|[a-z]{3,20})$/i;
+const HEX = /^(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i;
+
+function color(value: string | null, fallback: string): string {
+  if (!value || !COLOR.test(value)) return fallback;
+  return HEX.test(value) ? `#${value}` : value;
+}
+
+function number(value: string | null, fallback: number, min: number, max: number): number {
+  const parsed = value ? Number.parseFloat(value) : Number.NaN;
+  return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
+}
+
+function face(family: string | null, weight: string | null, isFirst: boolean): Face {
+  const name = family ? (/montserrat/i.test(family) ? "montserrat" : "roboto") : isFirst ? "roboto" : "montserrat";
+  // The original's default for the first panel is 600, which its own static badges draw as a medium.
+  return `${name}-${number(weight, isFirst ? 600 : 900, 100, 900) > 600 ? "800" : "500"}`;
+}
+
+/** Reads a query string. Returns the reason in words when a badge cannot be drawn from it. */
+export function parseSpec(query: URLSearchParams): Spec | string {
+  const count = query.get("panels") === "3" ? 3 : 2;
+  const panels: Panel[] = [];
+  for (const [index, side] of SIDES.slice(0, count).entries()) {
+    const get = (name: string): string | null => query.get(`${side}${name}`);
+    const label = (get("Label") ?? "").trim();
+    if (!label) return `${side}Label is missing.`;
+    if (label.length > LABEL_LIMIT) return `${side}Label is longer than ${String(LABEL_LIMIT)} characters.`;
+    const text = color(get("TextColor"), "#FFFFFF");
+    const transform = get("TextTransform") ?? "uppercase";
+    const slug = (get("Icon") ?? "").toLowerCase();
+    panels.push({
+      label,
+      background: color(get("BGColor"), BACKGROUNDS[index] ?? BACKGROUNDS[0]),
+      color: text,
+      fontSize: number(get("FontSize"), 12, 6, 24),
+      letterSpacing: number(get("LetterSpacing"), 2, 0, 10),
+      face: face(get("FontFamily"), get("FontWeight"), index === 0),
+      transform: TRANSFORMS.has(transform) ? (transform as Transform) : "uppercase",
+      opacity: number(get("TextOpacity"), 1, 0, 1),
+      ...(/^[\da-z]{1,60}$/.test(slug) && {
+        icon: {
+          slug,
+          color: color(get("IconColor"), text),
+          size: number(get("IconSize"), 16, 6, 30),
+          position: get("IconPosition") === "right" ? ("right" as const) : ("left" as const),
+        },
+      }),
+    });
+  }
+  return {
+    panels,
+    scale: number(query.get("scale"), 1, 0.25, 4),
+    radius: number(query.get("borderRadius"), 0, 0, 17.5),
+  };
+}

@@ -1,0 +1,237 @@
+---
+import BadgeTitle from "../components/BadgeTitle.astro";
+import Gallery from "../components/Gallery.astro";
+import MigrateTool from "../components/MigrateTool.astro";
+import { HOST, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+import { badges } from "../data/catalog.ts";
+import Page from "../layouts/Page.astro";
+
+const bare = HOST.replace("https://", "");
+const count = badges.length;
+const sed = `grep -rl --null --include="*.md" "forthebadge.com" . | xargs -0 perl -pi -e 's#https?://(www\\.)?forthebadge\\.com#${HOST}#gi'`;
+---
+
+<Page
+  title="Keep the Badge: your forthebadge.com badges, still online"
+  description={`forthebadge.com stops serving badges on December 31, 2026. The same ${String(count)} badges are here at the same paths, with a tool that fixes your README.`}
+>
+  <header slot="top" class="hero">
+    <h1>
+      <span class="light">Keep the</span> <span class="deep">Badge</span>
+    </h1>
+    <p class="wrap">
+      forthebadge.com stops serving badges on <time datetime="2026-12-31">December 31, 2026</time>, and every README
+      that uses it gets broken images. The same {count} badges live here, at the same paths. Fix yours below.
+    </p>
+  </header>
+
+  <section aria-label="Fix a README">
+    <MigrateTool />
+  </section>
+
+  <section class="wrap" id="by-hand">
+    <BadgeTitle light="Fix it" deep="by hand" family="made" />
+    <div class="ways">
+      <div class="prose">
+        <h3>Change the host</h3>
+        <p>
+          Replace <code>forthebadge.com</code> with <code>{bare}</code>. Paths stay the same, custom badges from the old
+          generator included.
+        </p>
+      </div>
+      <div class="prose">
+        <h3>Do a whole repository</h3>
+        <p>Run this at its root (macOS or Linux), look at the diff, commit.</p>
+        <pre class="command" tabindex="0">{sed}</pre>
+        <button class="button second" type="button" data-copy={sed}>
+          Copy the command
+        </button>
+      </div>
+      <div class="prose">
+        <h3>Depend on nobody</h3>
+        <p>
+          Choose “Files in my repository” in the tool above. The badges become files of your project, and no host can
+          take them away again, this one included.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="badges">
+    <BadgeTitle light="All the" deep="badges" family="contains" />
+    <Gallery />
+  </section>
+
+  <section class="wrap" id="make">
+    <BadgeTitle light="Make" deep="your own" family="powered" />
+    <div class="prose after">
+      <p>
+        Two or three panels, your words, your colours, an icon if you want one. You get an address to paste, or a file
+        to keep.
+      </p>
+      <p>
+        <a class="button powered" href="/generator/">
+          Open the generator
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" id="questions">
+    <BadgeTitle light="Fair" deep="questions" family="plain" />
+    <dl>
+      <div>
+        <dt>Will this one close too?</dt>
+        <dd>
+          It is a folder of static files that costs nothing to host: no database, no accounts, no bill that grows with
+          traffic. That removes what usually closes such a service. If you would rather not count on anyone, copy the
+          files into your repository.
+        </dd>
+      </div>
+      <div>
+        <dt>Is it the official successor?</dt>
+        <dd>
+          No. It is an independent project that reuses <a href={ORIGINAL_REPOSITORY}>the original badges</a>, published
+          under the MIT licence. Thanks to Andrew Fernandes Sbarbaro and the contributors for twelve years of them.
+        </dd>
+      </div>
+      <div>
+        <dt>What happens to the README I paste?</dt>
+        <dd>
+          It stays in your browser. Naming a repository asks GitHub for its public README, directly from your browser.
+          This site has no cookies and no analytics.
+        </dd>
+      </div>
+      <div>
+        <dt>My README still shows the old image. Why?</dt>
+        <dd>
+          GitHub keeps its own copy of README images for a while. Reload the page without its cache, or wait a few
+          minutes.
+        </dd>
+      </div>
+      <div>
+        <dt>What about build status or version badges?</dt>
+        <dd>
+          <a href="https://shields.io">Shields.io</a> does those, with a style named after For the Badge.
+        </dd>
+      </div>
+      <div>
+        <dt>Can I add a badge?</dt>
+        <dd>
+          Yes, by pull request on <a href={REPOSITORY}>GitHub</a>. Each file is checked automatically, then by a person.
+        </dd>
+      </div>
+    </dl>
+  </section>
+</Page>
+
+<script>
+  import { copy } from "../scripts/notice.ts";
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]"))
+    button.addEventListener("click", () => void copy(button.dataset["copy"] ?? "", "Copied the command."));
+</script>
+
+<style>
+  h1 {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    font-size: clamp(1.6rem, 7.4vw, 8.5rem);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 span {
+    padding: 0.62em 0.5em 0.62em var(--gutter);
+    white-space: nowrap;
+  }
+
+  /* The title splits where the tool under it does: one badge, all the way down */
+  @media (width >= 60rem) {
+    h1 {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      font-size: clamp(3rem, 6.2vw, 7.5rem);
+    }
+  }
+
+  .light {
+    background: var(--built);
+    color: var(--on-light);
+    font-family: var(--text);
+    font-weight: 400;
+  }
+
+  .deep {
+    background: var(--built-deep);
+    color: var(--on-dark);
+    font-family: var(--heavy);
+    font-weight: 900;
+  }
+
+  .hero p {
+    max-width: 66rem;
+    padding-block: 1.75rem 2rem;
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.4rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  section.wrap {
+    padding-top: 5.5rem;
+  }
+
+  h3 {
+    font: 800 1.125rem/1.3 var(--heavy);
+  }
+
+  .ways {
+    display: grid;
+    gap: 2.5rem 3rem;
+    margin-top: 2rem;
+  }
+
+  @media (width >= 60rem) {
+    .ways {
+      grid-template-columns: 1fr 1.4fr 1fr;
+    }
+  }
+
+  .prose > h3 + * {
+    margin-top: 0.5rem;
+  }
+
+  .command {
+    padding: 0.75rem;
+    overflow: auto;
+    background: var(--wash);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .after {
+    margin-top: 1.75rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 2.25rem 3rem;
+    margin-top: 2rem;
+  }
+
+  @media (width >= 60rem) {
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 72rem;
+    }
+  }
+
+  dt {
+    font: 800 1.0625rem/1.35 var(--heavy);
+  }
+
+  dd {
+    max-width: var(--measure);
+    margin-top: 0.4rem;
+  }
+</style>

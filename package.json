@@ -1,0 +1,51 @@
+{
+  "name": "keep-the-badge-site",
+  "description": "The badges of For the Badge, kept online at the same paths.",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "license": "MIT",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev dist --port 8788",
+    "catalog": "node scripts/catalog.ts",
+    "glyphs": "node scripts/glyphs.ts",
+    "social": "node scripts/social.ts",
+    "cli:build": "esbuild cli/src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=cli/dist/index.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "check": "astro check",
+    "test": "vitest run",
+    "badges:check": "node scripts/check-badges.ts",
+    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm badges:check && pnpm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "astro": "^7.5.2",
+    "simple-icons": "^16.41.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "opentype.js": "^2.0.2",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.1"
+  }
+}

@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+import { HOST, ORIGINAL_REPOSITORY, REPOSITORY } from "../config.ts";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const address = new URL(Astro.url.pathname, HOST);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={new URL("/social.png", HOST)} />
+    <meta property="og:image:alt" content="A badge that reads: keep the badge." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e36d25" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to the content
+    </a>
+    <slot name="top">
+      <p class="wrap home">
+        <a href="/">Keep the Badge</a>
+      </p>
+    </slot>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Site">
+        <a href="/">Fix a README</a>
+        <a href="/#badges">All the badges</a>
+        <a href="/generator/">Make your own</a>
+        <a href="/about/">About and legal notice</a>
+        <a href={REPOSITORY}>Source on GitHub</a>
+      </nav>
+      <p>
+        Kept online by <a href="https://thibaut-lefrancois.com">Thibaut Lefrançois</a>, freelance full-stack developer.
+        The badges are the work of the <a href={ORIGINAL_REPOSITORY}>For the Badge</a> contributors, under the MIT
+        licence. Independent project, not affiliated with For the Badge.
+      </p>
+    </footer>
+    <p id="notice" class="notice" role="status"></p>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--gutter);
+    top: -4rem;
+    z-index: 2;
+    padding: 0.6rem 1rem;
+    background: var(--paper);
+  }
+
+  .skip:focus {
+    top: 0.5rem;
+  }
+
+  .home {
+    padding-top: 1rem;
+  }
+
+  .home a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    font: 800 0.9375rem/1 var(--heavy);
+  }
+
+  footer {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 6rem;
+    padding-block: 2.5rem 3.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--quiet);
+  }
+
+  footer p {
+    max-width: 46rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .notice {
+    position: fixed;
+    inset: auto auto 1.25rem 50%;
+    translate: -50% 0;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1.1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  .notice:empty {
+    display: none;
+  }
+</style>
