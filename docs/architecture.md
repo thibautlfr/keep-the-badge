@@ -38,4 +38,12 @@ Cloudflare Pages, connected to the repository: a push to `main` publishes. No de
 | Preview deployments             | None: a stranger's branch is never built in the account |
 | Functions, past the daily quota | Fail open                                               |
 
+## Watching usage
+
+In the Cloudflare dashboard: Workers & Pages, `keep-the-badge`, Functions Metrics. One request there is one custom badge drawn, since nothing else runs the function. The history goes back three months.
+
+- The count is lower than the number of views: GitHub's image proxy keeps its own copy.
+- Badges served as files are not counted anywhere.
+- Far below 100,000 a day: stay on the free plan. Regularly above half of it: decide between caching, another host, and dropping custom badges.
+
 The public address is written once, in `src/config.ts`. The repository settings are applied by `scripts/protect-repository.sh`.

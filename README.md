@@ -41,6 +41,14 @@ The [tool on the site](https://badges.thibaut-lefrancois.com) does it from a pas
 | `/images/featured/<name>.svg` (already broken)    | works again                                                                 |
 | `/api/badges/generate?…` (custom badges)          | the same parameters, except shadows, rotation, decoration and font variants |
 
+## Limits
+
+Free and open source, and meant to stay that way.
+
+- **The 145 badges**: plain files, no limit.
+- **Custom badges**: drawn on request, 100,000 a day for everyone together, which is what the free hosting plan allows. Past that they stop showing until midnight UTC, and nobody gets a bill.
+- **No guarantee of service**: one person keeps this online. To depend on nobody, keep the SVG files in your own repository; the tool prepares them.
+
 ## How it works
 
 A static site on Cloudflare's free plan, so it costs nothing to run and cannot send a bill. One small function draws custom badges; everything else is a file. See [`docs/architecture.md`](docs/architecture.md) and [`docs/brief.md`](docs/brief.md).
