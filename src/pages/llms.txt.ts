@@ -53,8 +53,8 @@ Names: ${listed.join(", ")}
 
 \`GET ${HOST}/api/badges/generate\` returns an SVG. Values are URL encoded.
 
-- \`primaryLabel\`, \`secondaryLabel\`: the words of the two panels, required, 80 characters at most
-- \`panels=3\` with \`tertiaryLabel\`: a third panel
+- \`primaryLabel\`, \`secondaryLabel\`: the words of the two panels, both required unless \`panels=1\`, 80 characters at most
+- \`panels=1\` with \`primaryLabel\` alone: a single panel. \`panels=3\` with \`tertiaryLabel\`: a third one
 - For each panel, prefixed with \`primary\`, \`secondary\` or \`tertiary\`: \`BGColor\`, \`TextColor\` (hex), \`Icon\` (a Simple Icons slug, listed in ${HOST}/icons.json), \`IconColor\`, \`IconPosition\` (left or right), \`FontSize\`, \`LetterSpacing\`, \`TextTransform\` (uppercase, lowercase, capitalize, none)
 - For the badge: \`scale\` (0.25 to 4), \`borderRadius\` (0 to 17)
 

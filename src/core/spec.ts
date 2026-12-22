@@ -48,7 +48,9 @@ function face(family: string | null, weight: string | null, isFirst: boolean): F
 
 /** Reads a query string. Returns the reason in words when a badge cannot be drawn from it. */
 export function parseSpec(query: URLSearchParams): Spec | string {
-  const count = query.get("panels") === "3" ? 3 : 2;
+  const asked = query.get("panels");
+  // One panel is an addition of this site: an address with a second label keeps its two panels.
+  const count = asked === "3" ? 3 : asked === "1" && !query.get("secondaryLabel") ? 1 : 2;
   const panels: Panel[] = [];
   for (const [index, side] of SIDES.slice(0, count).entries()) {
     const get = (name: string): string | null => query.get(`${side}${name}`);

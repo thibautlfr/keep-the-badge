@@ -35,6 +35,12 @@ async function loadIcons(spec: Spec, { request, env }: Context): Promise<Icons> 
   return Object.fromEntries(found.flat());
 }
 
+/** Link checkers ask with HEAD: without this they are told the badge does not exist. */
+export async function onRequestHead(context: Context): Promise<Response> {
+  const { status, headers } = await onRequestGet(context);
+  return new Response(null, { status, headers });
+}
+
 export async function onRequestGet(context: Context): Promise<Response> {
   const { search, searchParams } = new URL(context.request.url);
   if (search.length > QUERY_LIMIT) return refuse("The query is too long.");
