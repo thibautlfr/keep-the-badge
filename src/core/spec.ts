@@ -52,8 +52,10 @@ export function parseSpec(query: URLSearchParams): Spec | string {
   const panels: Panel[] = [];
   for (const [index, side] of SIDES.slice(0, count).entries()) {
     const get = (name: string): string | null => query.get(`${side}${name}`);
-    const label = (get("Label") ?? "").trim();
-    if (!label) return `${side}Label is missing.`;
+    const given = get("Label");
+    if (!given) return `${side}Label is missing.`;
+    // A label made of spaces is how READMEs ask for a panel without words, often with an icon alone.
+    const label = given.trim();
     if (label.length > LABEL_LIMIT) return `${side}Label is longer than ${String(LABEL_LIMIT)} characters.`;
     const text = color(get("TextColor"), "#FFFFFF");
     const transform = get("TextTransform") ?? "uppercase";

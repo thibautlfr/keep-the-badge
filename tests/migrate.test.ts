@@ -36,6 +36,14 @@ describe("migrate", () => {
     expect(run(`<img src="https://forthebadge.com${query}">`).text).toBe(`<img src="${host}${query}">`);
   });
 
+  it("migrates a custom badge with a blank panel", () => {
+    const blank = (left: string, right: string): string =>
+      `https://forthebadge.com/api/badges/generate?primaryLabel=${left}&secondaryLabel=${right}`;
+    expect(run(blank("%20", "linux")).unknown).toHaveLength(0);
+    expect(run(blank("+", "linux"), "shields").text).toContain("/badge/-linux-389AD5?");
+    expect(run(blank("linux", "+"), "shields").text).toContain("/badge/-linux-31C4F3?");
+  });
+
   it("leaves unknown badges and lookalike hosts alone", () => {
     for (const text of [
       "https://forthebadge.com/images/badges/never-existed.svg",

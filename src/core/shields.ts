@@ -19,11 +19,8 @@ export function shieldsForSpec({ panels }: Spec): string {
   if (!first || !second) return "";
   const icon = first.icon ?? second.icon;
   const logo = icon ? `&logo=${icon.slug}&logoColor=${bare(icon.color)}` : "";
-  return address(
-    first.label,
-    third ? `${second.label} ${third.label}` : second.label,
-    first.background,
-    second.background,
-    logo,
-  );
+  const rest = third ? `${second.label} ${third.label}`.trim() : second.label;
+  // Shields.io allows an empty left panel, never an empty right one.
+  if (!rest) return address("", first.label || " ", second.background, first.background, logo);
+  return address(first.label, rest, first.background, second.background, logo);
 }
