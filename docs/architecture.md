@@ -10,7 +10,7 @@ src/core/          the logic, without DOM or Node: used by the site, the functio
 src/data/          catalog.json (pnpm catalog) and glyphs.json (pnpm glyphs), both generated and committed
 src/pages/         the site, and the routes that emit each badge at every address it had
 functions/         the one function: /api/badges/generate
-cli/               the npx command, bundled from src/core
+cli/               the command, bundled from src/core; not published on npm
 public/            headers, redirects and _routes.json for Cloudflare Pages
 ```
 
