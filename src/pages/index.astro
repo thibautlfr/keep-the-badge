@@ -170,6 +170,13 @@ const sed = `grep -rli --null --include="*.md" "forthebadge.com" . | xargs -0 pe
         </dd>
       </div>
       <div>
+        <dt>My badges come from img.shields.io. Are they affected?</dt>
+        <dd>
+          No. Shields.io is another service and it is not closing, even for badges with <code>style=for-the-badge</code>
+          in their address. Only addresses on <code>forthebadge.com</code> stop working.
+        </dd>
+      </div>
+      <div>
         <dt>What about build status or version badges?</dt>
         <dd>
           <a href="https://shields.io">Shields.io</a> does those, with a style named after For the Badge.
