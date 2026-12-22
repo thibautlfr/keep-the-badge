@@ -13,7 +13,7 @@ pnpm dev                     # the site, without the function
 pnpm build && pnpm preview   # everything, on localhost:8788
 pnpm verify                  # Prettier, ESLint, astro check, badge files, Vitest: run before every commit
 pnpm catalog                 # after adding a badge
-pnpm cli:build               # bundles the npx command
+pnpm cli:build               # bundles the command
 ```
 
 ## Rules
