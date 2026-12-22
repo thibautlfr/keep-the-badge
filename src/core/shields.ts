@@ -16,9 +16,10 @@ export function shieldsForBadge({ left, right, colors }: Badge): string {
 /** Shields.io draws two panels: the third of a custom badge joins the second. */
 export function shieldsForSpec({ panels }: Spec): string {
   const [first, second, third] = panels;
-  if (!first || !second) return "";
-  const icon = first.icon ?? second.icon;
+  if (!first) return "";
+  const icon = first.icon ?? second?.icon;
   const logo = icon ? `&logo=${icon.slug}&logoColor=${bare(icon.color)}` : "";
+  if (!second) return address("", first.label || " ", first.background, first.background, logo);
   const rest = third ? `${second.label} ${third.label}`.trim() : second.label;
   // Shields.io allows an empty left panel, never an empty right one.
   if (!rest) return address("", first.label || " ", second.background, first.background, logo);

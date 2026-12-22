@@ -113,9 +113,18 @@ const pairs = [
         <datalist id="icons"></datalist>
 
         <div class="row">
-          <label class="check">
-            <input type="checkbox" id="three" /> A third panel
-          </label>
+          <div>
+            <label class="label" for="panels">
+              Panels
+            </label>
+            <select class="field" id="panels">
+              <option value="1">One</option>
+              <option value="2" selected>
+                Two
+              </option>
+              <option value="3">Three</option>
+            </select>
+          </div>
           <div>
             <label class="label" for="borderRadius">
               Corners
@@ -273,19 +282,6 @@ const pairs = [
   input[type="range"] {
     display: block;
     height: 2.75rem;
-  }
-
-  .check {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 2.75rem;
-    cursor: pointer;
-  }
-
-  .check input {
-    width: 1.1rem;
-    height: 1.1rem;
   }
 
   .note {

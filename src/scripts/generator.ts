@@ -4,8 +4,9 @@ import { drawSpec } from "./draw.ts";
 import { copy, download, need } from "./notice.ts";
 
 const form = need("#generator", HTMLFormElement);
+const second = need("#secondary", HTMLFieldSetElement);
 const third = need("#tertiary", HTMLFieldSetElement);
-const three = need("#three", HTMLInputElement);
+const panels = need("#panels", HTMLSelectElement);
 const markdown = need("#markdown", HTMLTextAreaElement);
 const previews = [need("#preview-light", HTMLImageElement), need("#preview-dark", HTMLImageElement)];
 
@@ -16,7 +17,7 @@ let preview = "";
 /** The query of the badge, without what the defaults already say. */
 function query(): URLSearchParams {
   const result = new URLSearchParams();
-  if (three.checked) result.set("panels", "3");
+  if (panels.value !== "2") result.set("panels", panels.value);
   for (const [name, value] of new FormData(form)) {
     if (typeof value !== "string" || !value.trim()) continue;
     if ((name === "borderRadius" && value === "0") || (name === "scale" && value === "1")) continue;
@@ -45,9 +46,10 @@ async function show(): Promise<void> {
   for (const image of previews) Object.assign(image, { src: preview, alt: words });
 }
 
-function setPanels(count: 2 | 3): void {
-  three.checked = count === 3;
-  third.hidden = third.disabled = count === 2;
+function setPanels(count: string): void {
+  panels.value = count;
+  second.hidden = second.disabled = count === "1";
+  third.hidden = third.disabled = count !== "3";
 }
 
 function set(name: string, value: string | null): void {
@@ -64,7 +66,8 @@ function readAddress(): void {
     pbg: "primaryBGColor",
     sbg: "secondaryBGColor",
   };
-  if (given.get("panels") === "3") setPanels(3);
+  const count = given.get("panels");
+  if (count === "3" || (count === "1" && !given.get("secondaryLabel"))) setPanels(count);
   for (const [name, value] of given) set(older[name] ?? name, value);
 }
 
@@ -72,15 +75,15 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 });
 form.addEventListener("input", () => void show());
-three.addEventListener("change", () => {
-  setPanels(three.checked ? 3 : 2);
+panels.addEventListener("change", () => {
+  setPanels(panels.value);
   void show();
 });
 for (const button of form.querySelectorAll<HTMLButtonElement>("[data-colors]"))
   button.addEventListener("click", () => {
-    const [first = null, second = null, last = null] = button.dataset["colors"]?.split(" ") ?? [];
+    const [first = null, middle = null, last = null] = button.dataset["colors"]?.split(" ") ?? [];
     set("primaryBGColor", first);
-    set("secondaryBGColor", second);
+    set("secondaryBGColor", middle);
     set("tertiaryBGColor", last);
     void show();
   });
@@ -89,8 +92,8 @@ need("#copy-markdown", HTMLButtonElement).addEventListener(
   () => void copy(markdown.value, "Copied the Markdown."),
 );
 need("#save", HTMLButtonElement).addEventListener("click", () => {
-  const name = query()
-    .get("secondaryLabel")
+  const words = query();
+  const name = (words.get("secondaryLabel") ?? words.get("primaryLabel"))
     ?.toLowerCase()
     .replace(/[^\da-z]+/g, "-")
     .replace(/^-|-$/g, "");

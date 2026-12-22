@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { onRequestGet } from "../functions/api/badges/generate.ts";
+import { onRequestGet, onRequestHead } from "../functions/api/badges/generate.ts";
 import { renderBadge, type Glyphs } from "../src/core/render.ts";
 import { parseSpec } from "../src/core/spec.ts";
 import glyphData from "../src/data/glyphs.json";
@@ -12,20 +12,20 @@ const draw = (query: string): string => {
   if (typeof spec === "string") throw new Error(spec);
   return renderBadge(spec, glyphs, { python: "M0 0h24v24H0z" });
 };
-const request = (query: string) =>
-  onRequestGet({
-    request: new Request(`https://badges.example/api/badges/generate?${query}`),
-    env: {
-      ASSETS: {
-        fetch: (url) =>
-          Promise.resolve(
-            url.pathname === "/icons/python.json"
-              ? Response.json({ path: "M0 0h24v24H0z" })
-              : new Response("", { status: 404 }),
-          ),
-      },
+const context = (query: string): Parameters<typeof onRequestGet>[0] => ({
+  request: new Request(`https://badges.example/api/badges/generate?${query}`),
+  env: {
+    ASSETS: {
+      fetch: (url) =>
+        Promise.resolve(
+          url.pathname === "/icons/python.json"
+            ? Response.json({ path: "M0 0h24v24H0z" })
+            : new Response("", { status: 404 }),
+        ),
     },
-  });
+  },
+});
+const request = (query: string) => onRequestGet(context(query));
 
 describe("renderBadge", () => {
   it("never lets a parameter become markup", () => {
@@ -73,6 +73,13 @@ describe("renderBadge", () => {
     expect(parseSpec(new URLSearchParams("primaryLabel=&secondaryLabel=b"))).toBe("primaryLabel is missing.");
   });
 
+  it("draws a single panel when asked, never at the cost of a second label", () => {
+    const panels = (query: string): number => (draw(query).match(/<path fill="#\w+" d="M/g) ?? []).length;
+    expect(panels("panels=1&primaryLabel=kotlin&primaryIcon=python")).toBe(1);
+    expect(panels("panels=1&primaryLabel=made+with&secondaryLabel=kotlin")).toBe(2);
+    expect(parseSpec(new URLSearchParams("primaryLabel=kotlin"))).toBe("secondaryLabel is missing.");
+  });
+
   it("draws every custom badge found in public READMEs", async () => {
     const queries = addresses
       .filter((address) => address.includes("/generate?"))
@@ -95,6 +102,12 @@ describe("the function", () => {
     expect(response.headers.get("Content-Type")).toContain("image/svg+xml");
     expect(response.headers.get("Content-Security-Policy")).toContain("sandbox");
     expect(await response.text()).toContain("M0 0h24v24H0z");
+  });
+
+  it("answers a link checker", async () => {
+    const response = await onRequestHead(context("primaryLabel=a&secondaryLabel=b"));
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe("");
   });
 
   it("does without an icon it does not know", async () => {
