@@ -1,0 +1,16 @@
+name: An idea, or a badge you miss
+description: Something you would like the site, the generator or the gallery to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: A few words are enough. For a badge, give its words and what it is for.
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: A README or a badge that shows it
+      placeholder: https://github.com/…
