@@ -6,6 +6,10 @@ Issues and pull requests are welcome. One person reviews them, so small and focu
 
 Open an issue with the address as it is written in your README. That is the most useful report there is.
 
+## An idea
+
+Open an issue too, even for a rough one. What you are trying to do matters more than the solution. A thumbs up on an existing issue counts.
+
 ## A new badge
 
 1. Add one SVG to `badges/`, named in lower case with hyphens (`made-with-zig.svg`), 35 units high, words converted to outlines.

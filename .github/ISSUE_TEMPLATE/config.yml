@@ -3,6 +3,9 @@ contact_links:
   - name: Fix a README
     url: https://badges.thibaut-lefrancois.com
     about: The migration tool, no issue needed.
+  - name: Rather write an email
+    url: https://badges.thibaut-lefrancois.com/#feedback
+    about: The address is on the site, in French or in English.
   - name: Build status and version badges
     url: https://shields.io
     about: Shields.io does dynamic badges.
